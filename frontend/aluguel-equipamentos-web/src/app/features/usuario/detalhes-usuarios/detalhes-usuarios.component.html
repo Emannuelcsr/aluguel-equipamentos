@@ -1,0 +1,90 @@
+@if (mensagemErro) {
+<div class="alerta alerta-erro" role="alert">
+    <span aria-hidden="true">⚠️</span>
+    <span>{{ mensagemErro }}</span>
+</div>
+}
+
+@if (carregando) {
+<p>Carregando usuario...</p>
+}
+
+@if (usuario && !carregando) {
+
+<div class="painel-detalhes">
+
+    <h3>Dados do usuario</h3>
+
+    <p>
+        <strong>Usuario id:</strong>
+        <span>{{usuario.id}}</span>
+    </p>
+
+    <p>
+        <strong>Nome do usuario:</strong>
+        <span>{{usuario.nome}}</span>
+    </p>
+
+    <p>
+        <strong>Email do usuario:</strong>
+        <span>{{usuario.email}}</span>
+    </p>
+
+
+    <p>
+        <strong>Criado em:</strong>
+        <span>
+            {{ usuario.dataCriacao| date:'dd/MM/yyyy':'UTC' }}
+        </span>
+    </p>
+
+    <p>
+        <strong>Atualizado em:</strong>
+        <span>{{usuario.dataAtualizacao | date:'dd/MM/yyyy':'UTC' }}</span>
+    </p>
+
+    <p>
+        <strong>Perfil: </strong>
+        <span>{{usuario.perfil}}</span>
+    </p>
+    <p><strong>ATIVIDADE: </strong>
+        @if(usuario.ativo){
+        <span> Ativo</span>
+
+        }@else {
+        <span>Desativado</span>
+        }
+    </p>
+</div>
+
+}
+
+<div class="acoes-detalhes">
+    <a routerLink="/usuarios" class="botao botao-secundario">
+        ← Voltar à listagem
+    </a>
+
+    <div class="acoes-detalhes acoes-usuario">
+
+
+        @if (usuario.ativo) {
+        <button type="button" class="botao botao-desativar" (click)="desativarUsuario()" [disabled]="desativando">
+            {{ desativando ? 'Desativando...' : 'Desativar usuario' }}
+        </button>
+        } @else {
+        <button type="button" class="botao botao-ativar" (click)="ativarUsuario()" [disabled]="ativando">
+            {{ ativando ? 'Ativando...' : 'Ativar usuario' }}
+        </button>
+        }
+
+        <button type="button" class="botao botao-editar" (click)="atualizarUsuario()" [disabled]="atualizando">
+            {{ atualizando ? 'Desativando...' : 'Atualizar usuario' }}
+        </button>
+
+        <button type="button" class="botao botao-unidades" (click)="redefinirSenhaUsuario()" [disabled]="redefinindo">
+            {{ redefinindo ? 'Desativando...' : 'Redefinir senha usuario' }}
+        </button>
+
+
+    </div>
+</div>

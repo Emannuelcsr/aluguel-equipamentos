@@ -21,6 +21,22 @@ export class UsuarioService {
     );
   }
 
+  buscarPorId(id: number) {
+    return this.http.get<UsuarioResponse>(`${API_URL}/usuarios/${id}`);
+  }
 
-  
+  ativarUsuario(id: number) {
+    return this.http.patch<UsuarioResponse>(
+      `${API_URL}/usuarios/${id}/ativar`,
+      null,
+    );
+  }
+
+  desativarUsuario(id: number) {
+    return this.http.patch<UsuarioResponse>(
+      `${API_URL}/usuarios/${id}/desativar`,
+      null,
+    );
+  }
+
 }

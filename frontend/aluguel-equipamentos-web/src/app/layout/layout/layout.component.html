@@ -47,23 +47,23 @@
             </a>
           </li>
 
-                    <!-- RETIRADAS -->
+          <!-- RETIRADAS -->
           <li>
             <a routerLink="/retiradas" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }"
               (click)="fecharMenu()">
-             📦 Retiradas
+              📦 Retiradas
             </a>
           </li>
 
 
-                              <!-- DEVOLUCOES -->
+          <!-- DEVOLUCOES -->
           <li>
             <a routerLink="/devolucoes" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }"
               (click)="fecharMenu()">
-             📦 Devoluções
+              📦 Devoluções
             </a>
           </li>
-          
+
 
 
           <li class="titulo-grupo">CADASTROS</li>
@@ -91,13 +91,15 @@
             </a>
           </li>
 
-                    <!-- USUARIOS -->
+          <!-- USUARIOS -->
+          @if (ehAdministrador) {
           <li>
             <a routerLink="/usuarios" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }"
               (click)="fecharMenu()">
-              👥 Usuarios
+              🔐 Usuários
             </a>
           </li>
+          }
 
         </ul>
       </nav>

@@ -50,11 +50,11 @@
             ) {
 
             @if (formularioCadastro.controls.email.hasError('required')) {
-            <p>Nome é obrigatório.</p>
+            <p>Email é obrigatório.</p>
             }
 
             @if (formularioCadastro.controls.email.hasError('maxlength')) {
-            <p>Nome deve ter no máximo 254 caracteres.</p>
+            <p>Email deve ter no máximo 254 caracteres.</p>
             }
 
             @if (formularioCadastro.controls.email.hasError('email')) {
@@ -73,11 +73,11 @@
             formularioCadastro.controls.senha.invalid
             ) {
             @if (formularioCadastro.controls.senha.hasError('minlength')) {
-            <p>Descricao deve ter no mínimo 15 caracteres.</p>
+            <p>Senha deve ter no mínimo 15 caracteres.</p>
             }
 
             @if (formularioCadastro.controls.senha.hasError('maxlength')) {
-            <p>Descricao deve ter no máximo 64 caracteres.</p>
+            <p>Senha deve ter no máximo 64 caracteres.</p>
             }
             }
         </div>

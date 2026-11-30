@@ -14,8 +14,8 @@ export class DetalhesRetiradaComponent implements OnInit {
   retirada!: RetiradaResponse;
   mensagemErro = '';
   carregando = false;
-
   id!: number;
+  
   constructor(
     private retiradaService: RetiradaService,
        private route: ActivatedRoute,

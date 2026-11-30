@@ -5,7 +5,7 @@ export interface UsuarioResponse {
   id: number;
   nome: string;  
   email: string;
-  perfil:perfilUsuario[];
+  perfil:perfilUsuario;
   ativo:boolean;
   dataCriacao:string
   dataAtualizacao:string;

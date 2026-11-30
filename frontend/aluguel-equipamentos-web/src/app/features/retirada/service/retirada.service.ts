@@ -25,11 +25,7 @@ export class RetiradaService {
         `${API_URL}/retiradas?page=${pagina}&size=${tamanho}`,
       );
     }
-  
-    
-
-
-    buscarPorId(id: number) {
+      buscarPorId(id: number) {
       return this.http.get<RetiradaResponse>(`${API_URL}/retiradas/${id}`);
     }
   
