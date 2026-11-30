@@ -7,6 +7,7 @@ import {
 } from '@angular/router';
 import { AutenticacaoService } from '../../core/services/autenticacao.service';
 import { UsuarioAutenticadoResponse } from '../../core/models/usuario-autenticado-response';
+import { NavegacaoService } from '../../core/services/navegacao.service';
 
 @Component({
   selector: 'app-layout',
@@ -23,6 +24,7 @@ menuAberto = false;
   constructor(
     private autenticacaoService: AutenticacaoService,
     private router: Router,
+    private navegacaoService: NavegacaoService,
   ) {}
 
 ngOnInit(): void {

@@ -1,0 +1,4 @@
+export enum perfilUsuario {
+  ADMINISTRADOR = 'ADMINISTRADOR',
+  FUNCIONARIO = 'FUNCIONARIO',
+}

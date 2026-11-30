@@ -27,6 +27,8 @@ import { DetalhesRetiradaComponent } from './features/retirada/detalhes-retirada
 import { CadastroDevolucaoComponent } from './features/devolucao/cadastro-devolucao/cadastro-devolucao.component';
 import { ListagemDevolucaoComponent } from './features/devolucao/listagem-devolucao/listagem-devolucao.component';
 import { DetalhesDevolucaoComponent } from './features/devolucao/detalhes-devolucao/detalhes-devolucao.component';
+import { CadastroUsuarioComponent } from './features/usuario/cadastro-usuario/cadastro-usuario.component';
+import { ListagemUsuariosComponent } from './features/usuario/listagem-usuarios/listagem-usuarios.component';
 
 export const routes: Routes = [
   {
@@ -135,6 +137,15 @@ export const routes: Routes = [
       {
         path: 'devolucoes/detalhes/:id',
         component: DetalhesDevolucaoComponent,
+      },
+      {
+        path: 'usuarios',
+        component: ListagemUsuariosComponent,
+      },
+      {
+        path: 'usuarios/novo',
+        component: CadastroUsuarioComponent,
+        canActivate: [administradorGuard],
       },
     ],
   },

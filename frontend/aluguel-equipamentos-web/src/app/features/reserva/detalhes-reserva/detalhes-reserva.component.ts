@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ReservaResponse } from '../../../core/models/reserva-response';
 import { AutenticacaoService } from '../../../core/services/autenticacao.service';
 import { CurrencyPipe, DatePipe } from '@angular/common';
+import { NavegacaoService } from '../../../core/services/navegacao.service';
 
 @Component({
   selector: 'app-detalhes-reserva',
@@ -25,7 +26,7 @@ export class DetalhesReservaComponent  implements OnInit{
 
     constructor(  private reservaService: ReservaService,
       private autenticacaoService: AutenticacaoService,
-    private route: ActivatedRoute,){}
+    private route: ActivatedRoute,private navegacaoService: NavegacaoService,){}
   
   ngOnInit(): void {
     
@@ -184,5 +185,9 @@ export class DetalhesReservaComponent  implements OnInit{
       },
     });
   }
+
+voltar(): void {
+  this.navegacaoService.voltar('/reservas');
+}
 
 }

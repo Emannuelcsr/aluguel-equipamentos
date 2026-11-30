@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ClienteService } from '../service/cliente.service';
 import { ClienteResponse } from '../../../core/models/cliente-response';
 import { AutenticacaoService } from '../../../core/services/autenticacao.service';
+import { NavegacaoService } from '../../../core/services/navegacao.service';
 
 @Component({
   selector: 'app-detalhes-cliente',
@@ -24,6 +25,7 @@ export class DetalhesClienteComponent implements OnInit {
     private clienteService: ClienteService,
     private route: ActivatedRoute,
     private autenticacaoService: AutenticacaoService,
+    private navegacaoService: NavegacaoService,
   ) {}
 
   ngOnInit(): void {
@@ -53,7 +55,7 @@ export class DetalhesClienteComponent implements OnInit {
         },
         error: (erro) => {
           this.carregando = false;
-           this.mensagemSucesso =  '';
+          this.mensagemSucesso = '';
           this.mensagemErro =
             erro.error?.mensagens?.[0] ?? 'Ocorreu um erro inesperado';
         },
@@ -76,17 +78,17 @@ export class DetalhesClienteComponent implements OnInit {
 
     this.desativando = true;
     this.mensagemErro = '';
-    this.mensagemSucesso =  '';
+    this.mensagemSucesso = '';
     this.clienteService.desativarCliente(this.id).subscribe({
       next: (resposta) => {
         this.mensagemErro = '';
-        this.mensagemSucesso = 'Cliente desativado com sucesso!'
+        this.mensagemSucesso = 'Cliente desativado com sucesso!';
         this.desativando = false;
         this.cliente.ativo = resposta.ativo;
       },
       error: (erro) => {
         this.desativando = false;
-         this.mensagemSucesso =  '';
+        this.mensagemSucesso = '';
         if (erro.status === 0) {
           this.mensagemErro =
             'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
@@ -115,14 +117,14 @@ export class DetalhesClienteComponent implements OnInit {
     this.clienteService.ativarCliente(this.id).subscribe({
       next: (resposta) => {
         this.mensagemErro = '';
-        this.mensagemSucesso = 'Cliente ativado com sucesso!'
+        this.mensagemSucesso = 'Cliente ativado com sucesso!';
         this.ativando = false;
         this.cliente.ativo = resposta.ativo;
       },
       error: (erro) => {
         this.ativando = false;
-        
-         this.mensagemSucesso =  '';
+
+        this.mensagemSucesso = '';
         if (erro.status === 0) {
           this.mensagemErro =
             'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
@@ -133,5 +135,9 @@ export class DetalhesClienteComponent implements OnInit {
           erro.error?.mensagens?.[0] ?? 'Não foi possível ativar o cliente.';
       },
     });
+  }
+
+  voltar(): void {
+    this.navegacaoService.voltar('/clientes');
   }
 }

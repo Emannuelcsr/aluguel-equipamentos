@@ -1,0 +1,102 @@
+<div class="cabecalho-pagina">
+    <div>
+        <h2>Usuários</h2>
+        <p>Gerencie os usuários cadastradas no sistema.</p>
+    </div>
+    
+    <a routerLink="/usuarios/novo" class="botao botao-primario">
+        + Novo usuario
+    </a>
+    
+</div>
+
+
+<div class="painel-padrao">
+
+    
+    @if (mensagemErro) {
+    <div class="alerta alerta-erro" role="alert">
+        <span aria-hidden="true">⚠️</span>
+        <span>{{ mensagemErro }}</span>
+        <button type="button" class="botao botao-secundario" (click)="listar(paginaSolicitada)"
+            [disabled]="carregando">
+            {{ carregando ? 'Carregando...' : 'Tentar novamente' }}
+        </button>
+    </div>
+    }
+
+    @if (carregando) {
+    <p>Carregando usuarios...</p>
+    }
+
+    @if (mensagemSucesso) {
+    <div class="alerta alerta-sucesso" role="status">
+        <span aria-hidden="true">✅</span>
+        <span>{{ mensagemSucesso }}</span>
+    </div>
+    }
+
+    <div class="tabela-responsiva">
+        <table class="tabela-padrao">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>NOME DO USUÁRIO</th>
+                    <th>EMAIL DO USUÁRIO</th>
+                    <th>AÇÕES</th>
+
+                </tr>
+            </thead>
+            <tbody>
+
+                @for (usuario of usuarios; track usuario.id) {
+                <tr>
+                    <td>{{ usuario.id }}</td>
+                    <td>{{ usuario.nome}}</td>
+                    <td>{{ usuario.email}}</td>
+
+                    <td>
+                        <div class="acoes-tabela">
+                            <a class="botao botao-secundario" [routerLink]="['/reservas/detalhes', usuario.id]">
+                                Detalhes
+                            </a>
+                        </div>
+                    </td>
+
+                </tr>
+
+                }@empty {
+                @if (!carregando && !mensagemErro) {
+                <tr>
+                    <td colspan="4 ">Nenhum usuario encontrado.</td>
+                </tr>
+                }
+
+                }
+
+            </tbody>
+        </table>
+    </div>
+
+    <div class="paginacao">
+        <button type="button" class="botao botao-secundario" (click)="voltarPagina()"
+            [disabled]="primeiraPagina || carregando">
+            ← Voltar
+        </button>
+
+        @if (totalPaginas > 0) {
+        <span class="informacao-pagina">
+            Página {{ paginaAtual }} de {{ totalPaginas }}
+        </span>
+        } @else {
+        <span class="informacao-pagina">
+            Nenhuma página disponível
+        </span>
+        }
+        <button type="button" class="botao botao-secundario" (click)="proximaPagina()"
+            [disabled]="ultimaPagina || carregando">
+            Próxima →
+        </button>
+    </div>
+</div>
