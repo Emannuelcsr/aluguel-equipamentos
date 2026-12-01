@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-listagem-usuarios',
-  imports: [RouterLink,DatePipe],
+  imports: [RouterLink],
   templateUrl: './listagem-usuarios.component.html',
   styleUrl: './listagem-usuarios.component.scss',
 })

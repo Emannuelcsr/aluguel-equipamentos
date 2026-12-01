@@ -5,6 +5,13 @@
 </div>
 }
 
+@if (mensagemSucesso) {
+<div class="alerta alerta-sucesso" role="status">
+    <span aria-hidden="true">✅</span>
+    <span>{{ mensagemSucesso }}</span>
+</div>
+}
+
 @if (carregando) {
 <p>Carregando usuario...</p>
 }
@@ -59,13 +66,13 @@
 
 }
 
+@if (usuario && !carregando) {
 <div class="acoes-detalhes">
     <a routerLink="/usuarios" class="botao botao-secundario">
         ← Voltar à listagem
     </a>
 
     <div class="acoes-detalhes acoes-usuario">
-
 
         @if (usuario.ativo) {
         <button type="button" class="botao botao-desativar" (click)="desativarUsuario()" [disabled]="desativando">
@@ -77,14 +84,96 @@
         </button>
         }
 
-        <button type="button" class="botao botao-editar" (click)="atualizarUsuario()" [disabled]="atualizando">
-            {{ atualizando ? 'Desativando...' : 'Atualizar usuario' }}
+        <button type="button" class="botao botao-editar" [routerLink]="['/usuarios/editar', usuario.id]"
+            [disabled]="atualizando">
+            {{ atualizando ? 'Atualizando...' : 'Atualizar usuario' }}
         </button>
 
-        <button type="button" class="botao botao-unidades" (click)="redefinirSenhaUsuario()" [disabled]="redefinindo">
-            {{ redefinindo ? 'Desativando...' : 'Redefinir senha usuario' }}
+        <button type="button" class="botao botao-secundario" (click)="abrirModalRedefinirSenha()"
+            [disabled]="redefinindo">
+            {{ redefinindo ? 'Redefinindo...' : 'Redefinir senha' }}
         </button>
-
 
     </div>
 </div>
+}
+@if (modalRedefinirSenhaAberto) {
+<div class="modal-overlay">
+    <div class="modal-conteudo">
+        <h3>Redefinir senha do usuário</h3>
+
+
+        @if (mensagemErroSenha) {
+        <div class="alerta alerta-erro" role="alert">
+            <span aria-hidden="true">⚠️</span>
+            <span>{{ mensagemErroSenha }}</span>
+        </div>
+        }
+
+        <form [formGroup]="formularioSenha" (ngSubmit)="redefinirSenhaUsuario()">
+            <div>
+                <label for="novaSenha">Nova senha</label>
+                <input id="novaSenha" type="password" formControlName="novaSenha" placeholder="Digite a nova senha" />
+                @if (
+                formularioSenha.controls.novaSenha.touched &&
+                formularioSenha.controls.novaSenha.invalid
+                ) {
+                @if (formularioSenha.controls.novaSenha.hasError('required')) {
+                <p>A nova senha é obrigatória.</p>
+                }
+
+                @if (formularioSenha.controls.novaSenha.hasError('minlength')) {
+                <p>A senha deve ter pelo menos 15 caracteres.</p>
+                }
+
+                @if (formularioSenha.controls.novaSenha.hasError('maxlength')) {
+                <p>A senha deve ter no máximo 64 caracteres.</p>
+                }
+                }
+            </div>
+
+            <div>
+                <label for="confirmacaoNovaSenha">Confirmar nova senha</label>
+                <input id="confirmacaoNovaSenha" type="password" formControlName="confirmacaoNovaSenha"
+                    placeholder="Confirme a nova senha" />
+
+                @if (
+                formularioSenha.controls.confirmacaoNovaSenha.touched &&
+                formularioSenha.controls.confirmacaoNovaSenha.invalid
+                ) {
+                @if (formularioSenha.controls.confirmacaoNovaSenha.hasError('required')) {
+                <p>A confirmação da nova senha é obrigatória.</p>
+                }
+
+                @if (formularioSenha.controls.confirmacaoNovaSenha.hasError('minlength')) {
+                <p>A confirmação da nova senha deve ter pelo menos 15 caracteres.</p>
+                }
+
+                @if (formularioSenha.controls.confirmacaoNovaSenha.hasError('maxlength')) {
+                <p>A confirmação da nova senha deve ter no máximo 64 caracteres.</p>
+                }
+                }
+
+                @if (
+                formularioSenha.controls.confirmacaoNovaSenha.touched &&
+                formularioSenha.controls.confirmacaoNovaSenha.valid &&
+                !senhasConferem()
+                ) {
+                <p>As senhas informadas não coincidem.</p>
+                }
+            </div>
+
+            <div class="acoes-formulario">
+                <button type="button" class="botao botao-secundario" (click)="fecharModalRedefinirSenha()"
+                    [disabled]="redefinindo">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="botao botao-primario" [disabled]="redefinindo">
+                    {{ redefinindo ? 'Redefinindo...' : 'Confirmar redefinição' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+}

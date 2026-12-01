@@ -3,27 +3,39 @@ import { UsuarioService } from '../service/usuario.service';
 import { UsuarioResponse } from '../../../core/models/usuario-response';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 
 @Component({
   selector: 'app-detalhes-usuarios',
-  imports: [DatePipe,RouterLink],
+  imports: [DatePipe, RouterLink, ReactiveFormsModule],
   templateUrl: './detalhes-usuarios.component.html',
   styleUrl: './detalhes-usuarios.component.scss',
 })
 export class DetalhesUsuariosComponent implements OnInit {
-    usuario!: UsuarioResponse;
-    mensagemErro = '';
-    carregando = false;
-    id!: number;
-    desativando = false;
-    ativando = false;
-    atualizando = false;
-    redefinindo = false;
-    mensagemSucesso = '';
-  
-  constructor(private usuarioService: UsuarioService,private route: ActivatedRoute,) {}
+  usuario!: UsuarioResponse;
+  mensagemErro = '';
+  carregando = false;
+  id!: number;
+  desativando = false;
+  ativando = false;
+  atualizando = false;
+  redefinindo = false;
+  mensagemSucesso = '';
+  modalRedefinirSenhaAberto = false;
+  mensagemErroSenha = '';
 
-  ngOnInit(): void { const idParametro = this.route.snapshot.paramMap.get('id');
+  constructor(
+    private usuarioService: UsuarioService,
+    private route: ActivatedRoute,
+  ) {}
+
+  ngOnInit(): void {
+    const idParametro = this.route.snapshot.paramMap.get('id');
 
     if (idParametro) {
       this.id = Number(idParametro);
@@ -42,7 +54,7 @@ export class DetalhesUsuariosComponent implements OnInit {
         },
         error: (erro) => {
           this.carregando = false;
-          
+
           if (erro.status === 0) {
             this.mensagemErro =
               'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
@@ -57,6 +69,34 @@ export class DetalhesUsuariosComponent implements OnInit {
     } else {
       this.mensagemErro = 'ID do usuario não informada.';
     }
+  }
+
+  formularioSenha = new FormGroup({
+    novaSenha: new FormControl('', {
+      nonNullable: true,
+      validators: [
+        Validators.required,
+        Validators.minLength(15),
+        Validators.maxLength(64),
+      ],
+    }),
+
+    confirmacaoNovaSenha: new FormControl('', {
+      nonNullable: true,
+      validators: [
+        Validators.required,
+        Validators.minLength(15),
+        Validators.maxLength(64),
+      ],
+    }),
+  });
+
+  senhasConferem(): boolean {
+    const novaSenha = this.formularioSenha.controls.novaSenha.value;
+    const confirmacao =
+      this.formularioSenha.controls.confirmacaoNovaSenha.value;
+
+    return novaSenha === confirmacao;
   }
 
   desativarUsuario() {
@@ -90,8 +130,7 @@ export class DetalhesUsuariosComponent implements OnInit {
         }
 
         this.mensagemErro =
-          erro.error?.mensagens?.[0] ??
-          'Não foi possível desativar o equipamento.';
+          erro.error?.mensagens?.[0] ?? 'Não foi possível desativar o usuário.';
       },
     });
   }
@@ -101,7 +140,7 @@ export class DetalhesUsuariosComponent implements OnInit {
       return;
     }
 
-    const confirmou = confirm('Deseja realmente ativar este equipamento?');
+    const confirmou = confirm('Deseja realmente ativar este usuário?');
 
     if (!confirmou) {
       return;
@@ -112,7 +151,7 @@ export class DetalhesUsuariosComponent implements OnInit {
     this.usuarioService.ativarUsuario(this.id).subscribe({
       next: (resposta) => {
         this.mensagemErro = '';
-        this.mensagemSucesso = 'Equipamento ativado com sucesso!';
+        this.mensagemSucesso = 'Usuário ativado com sucesso!';
         this.ativando = false;
         this.usuario.ativo = resposta.ativo;
       },
@@ -127,16 +166,62 @@ export class DetalhesUsuariosComponent implements OnInit {
         }
 
         this.mensagemErro =
-          erro.error?.mensagens?.[0] ??
-          'Não foi possível ativar o usuário.';
+          erro.error?.mensagens?.[0] ?? 'Não foi possível ativar o usuário.';
       },
     });
   }
 
+  atualizarUsuario() {}
 
-  atualizarUsuario(){}
+  redefinirSenhaUsuario(): void {
+  
 
-  redefinirSenhaUsuario(){}
+    if (this.redefinindo) {
+      return;
+    }
+
+    if (this.formularioSenha.invalid) {
+      this.formularioSenha.markAllAsTouched();
+      return;
+    }
+
+    if (!this.senhasConferem()) {
+      this.mensagemErroSenha = 'As senhas informadas não coincidem.';
+      return;
+    }
+
+    const dados = this.formularioSenha.getRawValue();
+
+    this.redefinindo = true;
+    this.mensagemErro = '';
+
+    this.usuarioService.redefinirSenha(this.id, dados).subscribe({
+      next: () => {
+        this.redefinindo = false;
+        this.fecharModalRedefinirSenha();
+        this.formularioSenha.reset();
+        this.mensagemSucesso = 'Senha redefinida com sucesso!';
+      },
+      error: (erro) => {
+        this.redefinindo = false;
+
+        this.mensagemErro =
+          erro.error?.mensagens?.[0] ?? 'Não foi possível redefinir a senha.';
+      },
+    });
+  }
+
+  abrirModalRedefinirSenha(): void {
+    this.mensagemErroSenha = '';
+    this.formularioSenha.reset();
+    this.modalRedefinirSenhaAberto = true;
+  }
+
+  fecharModalRedefinirSenha(): void {
+    if (this.redefinindo) {
+      return;
+    }
+
+    this.modalRedefinirSenhaAberto = false;
+  }
 }
-
-

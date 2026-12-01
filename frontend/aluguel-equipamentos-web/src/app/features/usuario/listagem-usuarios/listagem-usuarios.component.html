@@ -44,6 +44,8 @@
                     <th>ID</th>
                     <th>NOME DO USUÁRIO</th>
                     <th>EMAIL DO USUÁRIO</th>
+                    <th>PERFIL</th>
+                    <th>SITUAÇÃO</th>
                     <th>AÇÕES</th>
 
                 </tr>
@@ -55,7 +57,13 @@
                     <td>{{ usuario.id }}</td>
                     <td>{{ usuario.nome}}</td>
                     <td>{{ usuario.email}}</td>
-
+                    <td>{{ usuario.perfil}}</td>
+                     <td>@if(usuario.ativo){
+                        <strong>ATIVO</strong>
+                     }@else {
+                        <strong>DESATIVADO</strong>
+                     }
+                     </td>
                     <td>
                         <div class="acoes-tabela">
                             <a class="botao botao-secundario" [routerLink]="['/usuarios/detalhes', usuario.id]">

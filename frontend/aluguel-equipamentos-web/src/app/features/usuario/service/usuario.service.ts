@@ -4,6 +4,8 @@ import { CadastrarUsuarioRequest } from '../../../core/models/cadastrar-usuario-
 import { UsuarioResponse } from '../../../core/models/usuario-response';
 import { API_URL } from '../../../core/config/api.config';
 import { PaginaResponse } from '../../../shared/pagina-response';
+import { AtualizarUsuarioRequest } from '../../../core/models/atualizar-usuario-request';
+import { RedefinirSenhaUsuarioRequest } from '../../../core/models/redefinir-senha-usuario-request';
 
 @Injectable({
   providedIn: 'root',
@@ -39,4 +41,11 @@ export class UsuarioService {
     );
   }
 
+  editarUsuario(id: number, dados: AtualizarUsuarioRequest) {
+    return this.http.put<UsuarioResponse>(`${API_URL}/usuarios/${id}`, dados);
+  }
+
+  redefinirSenha(id: number, dados: RedefinirSenhaUsuarioRequest) {
+    return this.http.patch<void>(`${API_URL}/usuarios/${id}/senha`, dados);
+  }
 }

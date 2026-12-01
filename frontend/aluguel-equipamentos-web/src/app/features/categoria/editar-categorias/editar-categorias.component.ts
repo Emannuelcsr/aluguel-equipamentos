@@ -9,10 +9,11 @@ import {
 } from '@angular/forms';
 import { CategoriaResponse } from '../../../core/models/categoria-response';
 import { AtualizarCategoriaRequest } from '../../../core/models/atualizar-categoria-request';
+import { NavegacaoService } from '../../../core/services/navegacao.service';
 
 @Component({
   selector: 'app-editar-categorias',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule],
   templateUrl: './editar-categorias.component.html',
   styleUrl: './editar-categorias.component.scss',
 })
@@ -27,6 +28,7 @@ export class EditarCategoriasComponent implements OnInit {
     private route: ActivatedRoute,
     private categoriaService: CategoriaService,
     private router: Router,
+    private navegacaoService: NavegacaoService,
   ) {}
 
   formularioAtualizacao = new FormGroup({
@@ -128,5 +130,9 @@ export class EditarCategoriasComponent implements OnInit {
           erro.error?.mensagens?.[0] ?? 'Não foi possível editar a categoria.';
       },
     });
+  }
+
+        voltar(): void {
+    this.navegacaoService.voltar('/categorias');
   }
 }

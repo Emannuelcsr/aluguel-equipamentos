@@ -1,0 +1,105 @@
+<div class="cabecalho-pagina cabecalho-formulario">
+    <h2>Editar usuário</h2>
+    <p>Atualize as informações cadastrais do usuário.</p>
+</div>
+
+@if (carregando) {
+<p>Carregando dados do usuário...</p>
+}
+<div class="painel-cadastro">
+    @if (mensagemErro) {
+    <div class="alerta alerta-erro" role="alert">
+        <span aria-hidden="true">⚠️</span>
+        <span>{{ mensagemErro }}</span>
+    </div>
+    }
+
+    @if (usuario && !carregando) {
+    <form [formGroup]="formularioAtualizacao" (ngSubmit)="atualizar()">
+
+        <div>
+            <label for="nome">Nome</label>
+
+            <input id="nome" formControlName="nome" type="text" placeholder="Digite o nome do usuario">
+
+            @if (
+            formularioAtualizacao.controls.nome.touched &&
+            formularioAtualizacao.controls.nome.invalid
+            ) {
+
+            @if (formularioAtualizacao.controls.nome.hasError('required')) {
+            <p>Nome é obrigatório.</p>
+            }
+
+            @if (formularioAtualizacao.controls.nome.hasError('minlength')) {
+            <p>Nome deve ter pelo menos 3 caracteres.</p>
+            }
+
+            @if (formularioAtualizacao.controls.nome.hasError('maxlength')) {
+            <p>Nome deve ter no máximo 150 caracteres.</p>
+            }
+
+            }
+        </div>
+
+        <div>
+            <label for="email">Email</label>
+
+            <input id="email" formControlName="email" type="text" placeholder="Digite o nome do email">
+
+            @if (
+            formularioAtualizacao.controls.email.touched &&
+            formularioAtualizacao.controls.email.invalid
+            ) {
+
+            @if (formularioAtualizacao.controls.email.hasError('required')) {
+            <p>Email é obrigatório.</p>
+            }
+
+            @if (formularioAtualizacao.controls.email.hasError('maxlength')) {
+            <p>Email deve ter no máximo 254 caracteres.</p>
+            }
+
+            @if (formularioAtualizacao.controls.email.hasError('email')) {
+            <p>Formato de email inválido.</p>
+            }
+
+            }
+        </div>
+
+
+
+
+
+        <div>
+            <label for="perfil">Tipo de usuario</label>
+
+            <select id="perfil" formControlName="perfil">
+                <option [ngValue]="null">Selecione</option>
+                <option value="ADMINISTRADOR">ADMINISTRADOR</option>
+                <option value="FUNCIONARIO">FUNCIONARIO</option>
+            </select>
+
+            @if (
+            formularioAtualizacao.controls.perfil.touched &&
+            formularioAtualizacao.controls.perfil.invalid
+            ) {
+            @if (formularioAtualizacao.controls.perfil.hasError('required')) {
+            <p>Selecione o perfil do usuario.</p>
+            }
+            }
+        </div>
+
+        <div class="acoes-formulario">
+    <button type="button" class="botao botao-secundario" (click)="voltar()">
+        ← Voltar
+    </button>
+
+            <button type="submit" class="botao botao-primario" [disabled]="atualizando">
+                {{ atualizando ? 'Atualizando...' : 'Atualizar categoria' }}
+            </button>
+        </div>
+    </form>
+    }
+
+</div>

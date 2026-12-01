@@ -8,7 +8,7 @@
 }
 <div class="painel-cadastro">
     @if (mensagemErro) {
-    <div  class="alerta alerta-erro" role="alert">
+    <div class="alerta alerta-erro" role="alert">
         <span aria-hidden="true">⚠️</span>
         <span>{{ mensagemErro }}</span>
     </div>
@@ -57,9 +57,9 @@
         </div>
 
         <div class="acoes-formulario">
-            <a routerLink="/clientes" class="botao botao-secundario">
-                Voltar
-            </a>
+            <button type="button" class="botao botao-secundario" (click)="voltar()">
+                ← Voltar
+            </button>
 
             <button type="submit" class="botao botao-primario" [disabled]="atualizando">
                 {{ atualizando ? 'Atualizando...' : 'Atualizar categoria' }}

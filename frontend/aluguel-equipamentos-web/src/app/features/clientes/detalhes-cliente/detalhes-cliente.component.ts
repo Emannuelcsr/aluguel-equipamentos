@@ -7,7 +7,7 @@ import { NavegacaoService } from '../../../core/services/navegacao.service';
 
 @Component({
   selector: 'app-detalhes-cliente',
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './detalhes-cliente.component.html',
   styleUrl: './detalhes-cliente.component.scss',
 })
