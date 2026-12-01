@@ -6,6 +6,7 @@ import { API_URL } from '../../../core/config/api.config';
 import { PaginaResponse } from '../../../shared/pagina-response';
 import { AtualizarUsuarioRequest } from '../../../core/models/atualizar-usuario-request';
 import { RedefinirSenhaUsuarioRequest } from '../../../core/models/redefinir-senha-usuario-request';
+import { AlterarPropriaSenhaRequest } from '../../../core/models/alterar-propria-senha-request';
 
 @Injectable({
   providedIn: 'root',
@@ -47,5 +48,9 @@ export class UsuarioService {
 
   redefinirSenha(id: number, dados: RedefinirSenhaUsuarioRequest) {
     return this.http.patch<void>(`${API_URL}/usuarios/${id}/senha`, dados);
+  }
+
+  alterarPropriaSenha(dados: AlterarPropriaSenhaRequest) {
+    return this.http.patch<void>(`${API_URL}/usuarios/me/senha`, dados);
   }
 }

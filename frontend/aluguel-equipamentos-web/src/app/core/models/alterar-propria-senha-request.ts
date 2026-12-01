@@ -1,5 +1,5 @@
 export interface AlterarPropriaSenhaRequest {
   senhaAtual: string;
-  novaSenha: string;
+  senhaNova: string;
   confirmacaoNovaSenha: string;
 }

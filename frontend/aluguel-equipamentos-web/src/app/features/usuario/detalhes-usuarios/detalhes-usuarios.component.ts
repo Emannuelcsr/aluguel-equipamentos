@@ -205,7 +205,7 @@ export class DetalhesUsuariosComponent implements OnInit {
       error: (erro) => {
         this.redefinindo = false;
 
-        this.mensagemErro =
+        this.mensagemErroSenha =
           erro.error?.mensagens?.[0] ?? 'Não foi possível redefinir a senha.';
       },
     });

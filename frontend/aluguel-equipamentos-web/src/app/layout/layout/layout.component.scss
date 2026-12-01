@@ -327,3 +327,114 @@
     white-space: nowrap;
   }
 }
+
+/* Fundo escurecido */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Janela do modal */
+.modal-conteudo {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 10px;
+
+  width: 100%;
+  max-width: 450px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  box-sizing: border-box;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Título */
+.modal-conteudo h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Texto explicativo */
+.modal-conteudo > p {
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* Formulário */
+.modal-conteudo form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Labels */
+.modal-conteudo form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Campos de senha */
+.modal-conteudo form input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+
+  font-size: 14px;
+}
+
+/* Campo selecionado */
+.modal-conteudo form input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* Mensagens de validação */
+.modal-conteudo .mensagem-validacao {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 5px;
+  margin-bottom: 0;
+}
+
+/* Botões */
+.modal-conteudo .acoes-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* Ajustes para celular */
+@media (max-width: 480px) {
+  .modal-conteudo {
+    padding: 20px;
+  }
+
+  .modal-conteudo .acoes-formulario {
+    flex-direction: column;
+  }
+
+  .modal-conteudo .acoes-formulario button {
+    width: 100%;
+  }
+}

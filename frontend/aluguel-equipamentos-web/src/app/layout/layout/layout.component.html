@@ -24,11 +24,21 @@
       </div>
       }
 
+      <button type="button" class="botao botao-secundario" (click)="abrirModalAlterarSenha()">
+        🔑 Alterar minha senha
+      </button>
+
       <button type="button" class="botao-sair" (click)="sair()">
         Sair
       </button>
     </div>
   </header>
+  @if (mensagemSucessoSenha) {
+  <div class="alerta alerta-sucesso" role="status">
+    <span aria-hidden="true">✅</span>
+    <span>{{ mensagemSucessoSenha }}</span>
+  </div>
+  }
 
   <div class="corpo">
 
@@ -110,6 +120,122 @@
       <router-outlet></router-outlet>
     </main>
   </div>
+
+
+  @if (modalAlterarSenhaAberto) {
+  <div class="modal-overlay">
+    <div class="modal-conteudo">
+      <h3>Alterar minha senha</h3>
+
+      @if (mensagemErroSenha) {
+      <div class="alerta alerta-erro" role="alert">
+        <span aria-hidden="true">⚠️</span>
+        <span>{{ mensagemErroSenha }}</span>
+      </div>
+      }
+
+      <form [formGroup]="formularioAlterarSenha" (ngSubmit)="alterarPropriaSenha()">
+
+        <!-- SENHA ATUAL -->
+        <div>
+          <label for="senhaAtual">Senha atual</label>
+          <input id="senhaAtual" type="password" formControlName="senhaAtual" />
+
+          @if (
+          formularioAlterarSenha.controls.senhaAtual.touched &&
+          formularioAlterarSenha.controls.senhaAtual.hasError('required')
+          ) {
+          <p class="mensagem-validacao">
+            A senha atual é obrigatória.
+          </p>
+          }
+        </div>
+
+        <!-- NOVA SENHA -->
+        <div>
+          <label for="novaSenha">Nova senha</label>
+          <input id="novaSenha" type="password" formControlName="novaSenha" />
+
+          @if (
+          formularioAlterarSenha.controls.novaSenha.touched &&
+          formularioAlterarSenha.controls.novaSenha.invalid
+          ) {
+          @if (formularioAlterarSenha.controls.novaSenha.hasError('required')) {
+          <p class="mensagem-validacao">
+            A nova senha é obrigatória.
+          </p>
+          }
+
+          @if (formularioAlterarSenha.controls.novaSenha.hasError('minlength')) {
+          <p class="mensagem-validacao">
+            A nova senha deve ter pelo menos 15 caracteres.
+          </p>
+          }
+
+          @if (formularioAlterarSenha.controls.novaSenha.hasError('maxlength')) {
+          <p class="mensagem-validacao">
+            A nova senha deve ter no máximo 64 caracteres.
+          </p>
+          }
+          }
+        </div>
+
+        <!-- CONFIRMAÇÃO DA NOVA SENHA -->
+        <div>
+          <label for="confirmacaoNovaSenha">Confirmar nova senha</label>
+          <input id="confirmacaoNovaSenha" type="password" formControlName="confirmacaoNovaSenha" />
+
+          @if (
+          formularioAlterarSenha.controls.confirmacaoNovaSenha.touched &&
+          formularioAlterarSenha.controls.confirmacaoNovaSenha.invalid
+          ) {
+          @if (formularioAlterarSenha.controls.confirmacaoNovaSenha.hasError('required')) {
+          <p class="mensagem-validacao">
+            A confirmação da nova senha é obrigatória.
+          </p>
+          }
+
+          @if (formularioAlterarSenha.controls.confirmacaoNovaSenha.hasError('minlength')) {
+          <p class="mensagem-validacao">
+            A confirmação deve ter pelo menos 15 caracteres.
+          </p>
+          }
+
+          @if (formularioAlterarSenha.controls.confirmacaoNovaSenha.hasError('maxlength')) {
+          <p class="mensagem-validacao">
+            A confirmação deve ter no máximo 64 caracteres.
+          </p>
+          }
+          }
+
+          <!-- SENHAS DIFERENTES -->
+          @if (
+          formularioAlterarSenha.controls.confirmacaoNovaSenha.touched &&
+          formularioAlterarSenha.controls.confirmacaoNovaSenha.valid &&
+          !senhasConferem()
+          ) {
+          <p class="mensagem-validacao">
+            As senhas informadas não coincidem.
+          </p>
+          }
+        </div>
+
+
+
+        <div class="acoes-formulario">
+          <button type="button" class="botao botao-secundario" (click)="fecharModalAlterarSenha()"
+            [disabled]="alterandoSenha">
+            Cancelar
+          </button>
+
+          <button type="submit" class="botao botao-primario" [disabled]="alterandoSenha">
+            {{ alterandoSenha ? 'Alterando...' : 'Confirmar alteração' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  }
 
 
 </div>
