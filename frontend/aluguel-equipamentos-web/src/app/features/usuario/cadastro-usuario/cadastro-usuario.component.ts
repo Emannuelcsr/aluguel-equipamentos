@@ -9,11 +9,11 @@ import {
 import { perfilUsuario } from '../../../core/models/perfil-enum';
 import { UsuarioResponse } from '../../../core/models/usuario-response';
 import { CadastrarUsuarioRequest } from '../../../core/models/cadastrar-usuario-request';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cadastro-usuario',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,RouterLink],
   templateUrl: './cadastro-usuario.component.html',
   styleUrl: './cadastro-usuario.component.scss',
 })
@@ -21,7 +21,7 @@ export class CadastroUsuarioComponent {
   mensagemErro = '';
   mensagemSucesso = '';
   criando = false;
-  usuarios: UsuarioResponse[] = [];
+
 
   constructor(
     private usuarioService: UsuarioService,
@@ -84,12 +84,12 @@ export class CadastroUsuarioComponent {
     this.criando = true;
 
     this.usuarioService.cadastrar(usuario).subscribe({
-      next: (resposta) => {
+      next: () => {
         this.criando = false;
 
         this.router.navigate(['/usuarios'], {
           state: {
-            mensagemSucesso: 'Usuario cadastrado com sucesso!',
+            mensagemSucesso: 'Usuário cadastrado com sucesso!',
           },
         });
       },
@@ -103,7 +103,7 @@ export class CadastroUsuarioComponent {
         }
 
         this.mensagemErro =
-          erro.error?.mensagens?.[0] ?? 'Não foi possível cadastrar o usuario.';
+          erro.error?.mensagens?.[0] ?? 'Não foi possível cadastrar o usuário.';
       },
     });
   }

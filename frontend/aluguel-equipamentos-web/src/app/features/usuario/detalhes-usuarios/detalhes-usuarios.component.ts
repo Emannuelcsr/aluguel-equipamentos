@@ -23,7 +23,6 @@ export class DetalhesUsuariosComponent implements OnInit {
   id!: number;
   desativando = false;
   ativando = false;
-  atualizando = false;
   redefinindo = false;
   mensagemSucesso = '';
   modalRedefinirSenhaAberto = false;
@@ -41,7 +40,7 @@ export class DetalhesUsuariosComponent implements OnInit {
       this.id = Number(idParametro);
 
       if (!Number.isInteger(this.id) || this.id <= 0) {
-        this.mensagemErro = 'ID do usuario inválido.';
+        this.mensagemErro = 'ID do usuário inválido.';
         return;
       }
       this.carregando = true;
@@ -63,11 +62,11 @@ export class DetalhesUsuariosComponent implements OnInit {
 
           this.mensagemErro =
             erro.error?.mensagens?.[0] ??
-            'Não foi possível carregar os dados do usuario.';
+            'Não foi possível carregar os dados do usuário.';
         },
       });
     } else {
-      this.mensagemErro = 'ID do usuario não informada.';
+      this.mensagemErro = 'ID do usuário não informada.';
     }
   }
 
@@ -104,7 +103,7 @@ export class DetalhesUsuariosComponent implements OnInit {
       return;
     }
 
-    const confirmou = confirm('Deseja realmente desativar este usuario?');
+    const confirmou = confirm('Deseja realmente desativar este usuário?');
 
     if (!confirmou) {
       return;
@@ -116,7 +115,7 @@ export class DetalhesUsuariosComponent implements OnInit {
     this.usuarioService.desativarUsuario(this.id).subscribe({
       next: (resposta) => {
         this.mensagemErro = '';
-        this.mensagemSucesso = 'Usuario desativado com sucesso!';
+        this.mensagemSucesso = 'Usuário desativado com sucesso!';
         this.desativando = false;
         this.usuario.ativo = resposta.ativo;
       },
@@ -171,11 +170,7 @@ export class DetalhesUsuariosComponent implements OnInit {
     });
   }
 
-  atualizarUsuario() {}
-
   redefinirSenhaUsuario(): void {
-  
-
     if (this.redefinindo) {
       return;
     }
@@ -193,13 +188,12 @@ export class DetalhesUsuariosComponent implements OnInit {
     const dados = this.formularioSenha.getRawValue();
 
     this.redefinindo = true;
-    this.mensagemErro = '';
+    this.mensagemErroSenha = '';
 
     this.usuarioService.redefinirSenha(this.id, dados).subscribe({
       next: () => {
         this.redefinindo = false;
         this.fecharModalRedefinirSenha();
-        this.formularioSenha.reset();
         this.mensagemSucesso = 'Senha redefinida com sucesso!';
       },
       error: (erro) => {
@@ -222,6 +216,8 @@ export class DetalhesUsuariosComponent implements OnInit {
       return;
     }
 
+    this.formularioSenha.reset();
+    this.mensagemErroSenha = '';
     this.modalRedefinirSenhaAberto = false;
   }
 }

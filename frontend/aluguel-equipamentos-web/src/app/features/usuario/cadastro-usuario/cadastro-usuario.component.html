@@ -1,10 +1,10 @@
 <div class="cabecalho-pagina cabecalho-formulario">
-    <h2>Novo usuario</h2>
+    <h2>Novo usuário</h2>
     <p>Preencha os dados abaixo para cadastrar um usuario.</p>
 </div>
 
 <div class="painel-cadastro">
-    <h3>Dados do usuario</h3>
+    <h3>Dados do usuário</h3>
 
     @if (mensagemErro) {
     <div class="alerta alerta-erro" role="alert">
@@ -17,7 +17,7 @@
         <div>
             <label for="nome">Nome</label>
 
-            <input id="nome" formControlName="nome" type="text" placeholder="Digite o nome do usuario">
+            <input id="nome" formControlName="nome" type="text" placeholder="Digite o nome do usuário">
 
             @if (
             formularioCadastro.controls.nome.touched &&
@@ -40,9 +40,9 @@
         </div>
 
         <div>
-            <label for="email">Email</label>
+            <label for="email">E-mail</label>
 
-            <input id="email" formControlName="email" type="text" placeholder="Digite o nome do email">
+            <input id="email" formControlName="email" type="email" placeholder="Digite o e-mail do usuário">
 
             @if (
             formularioCadastro.controls.email.touched &&
@@ -50,15 +50,15 @@
             ) {
 
             @if (formularioCadastro.controls.email.hasError('required')) {
-            <p>Email é obrigatório.</p>
+            <p>E-mail é obrigatório.</p>
             }
 
             @if (formularioCadastro.controls.email.hasError('maxlength')) {
-            <p>Email deve ter no máximo 254 caracteres.</p>
+            <p>E-mail deve ter no máximo 254 caracteres.</p>
             }
 
             @if (formularioCadastro.controls.email.hasError('email')) {
-            <p>Formato de email inválido.</p>
+            <p>Formato de e-mail inválido.</p>
             }
 
             }
@@ -72,6 +72,10 @@
             formularioCadastro.controls.senha.touched &&
             formularioCadastro.controls.senha.invalid
             ) {
+
+            @if (formularioCadastro.controls.senha.hasError('required')) {
+            <p>Senha é obrigatória.</p>
+            }
             @if (formularioCadastro.controls.senha.hasError('minlength')) {
             <p>Senha deve ter no mínimo 15 caracteres.</p>
             }
@@ -85,12 +89,12 @@
 
 
         <div>
-            <label for="perfil">Tipo de usuario</label>
+            <label for="perfil">Perfil do usuário</label>
 
             <select id="perfil" formControlName="perfil">
                 <option [ngValue]="null">Selecione</option>
-                <option value="ADMINISTRADOR">ADMINISTRADOR</option>
-                <option value="FUNCIONARIO">FUNCIONARIO</option>
+                <option value="ADMINISTRADOR">Administrador</option>
+                <option value="FUNCIONARIO">Funcionário</option>
             </select>
 
             @if (
@@ -98,18 +102,19 @@
             formularioCadastro.controls.perfil.invalid
             ) {
             @if (formularioCadastro.controls.perfil.hasError('required')) {
-            <p>Selecione o perfil do usuario.</p>
+            <p>Selecione o perfil do usuário.</p>
             }
             }
         </div>
-        
+
         <div class="acoes-formulario">
             <a routerLink="/usuarios" class="botao botao-secundario">
                 Voltar
             </a>
 
             <button type="submit" class="botao botao-primario" [disabled]="criando">
-                {{ criando ? 'Cadastrando...' : 'Cadastrar usuario' }}
+                {{ criando ? 'Cadastrando...' : 'Cadastrar usuário' }}
             </button>
         </div>
     </form>
+</div>

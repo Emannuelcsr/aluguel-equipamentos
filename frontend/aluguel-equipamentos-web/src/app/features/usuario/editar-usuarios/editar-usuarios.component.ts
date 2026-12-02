@@ -87,11 +87,11 @@ export class EditarUsuariosComponent implements OnInit {
 
           this.mensagemErro =
             erro.error?.mensagens?.[0] ??
-            'Não foi possível carregar os dados do usuario.';
+            'Não foi possível carregar os dados do usuário.';
         },
       });
     } else {
-      this.mensagemErro = 'ID do usuario não informado.';
+      this.mensagemErro = 'ID do usuário não informado.';
     }   
   }
 
@@ -119,7 +119,7 @@ export class EditarUsuariosComponent implements OnInit {
       this.atualizando = true;
       this.mensagemErro = '';
       this.usuarioService.editarUsuario(this.id, dadosAtualizacao).subscribe({
-        next: (resposta) => {
+        next: () => {
           this.atualizando = false;
   
           this.router.navigate(['/usuarios'], {

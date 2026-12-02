@@ -1,3 +1,5 @@
+@use './styles/modais';
+
 html {
   font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -391,10 +393,11 @@ textarea {
     color: #17263d;
     font-size: 15px;
     overflow-wrap: anywhere;
-  }
+  }  
+}
 
-  span.status-ativo,
-  span.status-inativo {
+.status-ativo,
+.status-inativo {
     display: inline-block;
     width: fit-content;
     padding: 5px 12px;
@@ -403,16 +406,16 @@ textarea {
     font-weight: 600;
   }
 
-  span.status-ativo {
+  .status-ativo {
     background-color: #dcfce7;
     color: #166534;
   }
 
-  span.status-inativo {
+  .status-inativo {
     background-color: #fee2e2;
     color: #991b1b;
   }
-}
+
 
 @media (max-width: 768px) {
   .painel-detalhes {

@@ -20,7 +20,7 @@
         <div>
             <label for="nome">Nome</label>
 
-            <input id="nome" formControlName="nome" type="text" placeholder="Digite o nome do usuario">
+            <input id="nome" formControlName="nome" type="text" placeholder="Digite o nome do usuário">
 
             @if (
             formularioAtualizacao.controls.nome.touched &&
@@ -43,9 +43,9 @@
         </div>
 
         <div>
-            <label for="email">Email</label>
+            <label for="email">E-mail</label>
 
-            <input id="email" formControlName="email" type="text" placeholder="Digite o nome do email">
+            <input id="email" formControlName="email" type="email" placeholder="Digite o e-mail do usuário">
 
             @if (
             formularioAtualizacao.controls.email.touched &&
@@ -53,15 +53,15 @@
             ) {
 
             @if (formularioAtualizacao.controls.email.hasError('required')) {
-            <p>Email é obrigatório.</p>
+            <p>E-mail é obrigatório.</p>
             }
 
             @if (formularioAtualizacao.controls.email.hasError('maxlength')) {
-            <p>Email deve ter no máximo 254 caracteres.</p>
+            <p>E-mail deve ter no máximo 254 caracteres.</p>
             }
 
             @if (formularioAtualizacao.controls.email.hasError('email')) {
-            <p>Formato de email inválido.</p>
+            <p>	Formato de e-mail inválido.</p>
             }
 
             }
@@ -72,12 +72,12 @@
 
 
         <div>
-            <label for="perfil">Tipo de usuario</label>
+            <label for="perfil">Perfil do usuário</label>
 
             <select id="perfil" formControlName="perfil">
                 <option [ngValue]="null">Selecione</option>
-                <option value="ADMINISTRADOR">ADMINISTRADOR</option>
-                <option value="FUNCIONARIO">FUNCIONARIO</option>
+                <option value="ADMINISTRADOR">Administrador</option>
+                <option value="FUNCIONARIO">Funcionário</option>
             </select>
 
             @if (
@@ -85,15 +85,15 @@
             formularioAtualizacao.controls.perfil.invalid
             ) {
             @if (formularioAtualizacao.controls.perfil.hasError('required')) {
-            <p>Selecione o perfil do usuario.</p>
+            <p>Selecione o perfil do usuário.</p>
             }
             }
         </div>
 
         <div class="acoes-formulario">
-    <button type="button" class="botao botao-secundario" (click)="voltar()">
-        ← Voltar
-    </button>
+            <button type="button" class="botao botao-secundario" (click)="voltar()">
+                ← Voltar
+            </button>
 
             <button type="submit" class="botao botao-primario" [disabled]="atualizando">
                 {{ atualizando ? 'Atualizando...' : 'Atualizar usuário' }}

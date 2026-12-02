@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UsuarioService } from '../service/usuario.service';
 import { UsuarioResponse } from '../../../core/models/usuario-response';
-import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -68,7 +67,7 @@ export class ListagemUsuariosComponent implements OnInit {
 
           this.mensagemErro =
             erro.error?.mensagens?.[0] ??
-            'Não foi possível listar os usuarios.';
+            'Não foi possível listar os usuários.';
         },
       });
   }

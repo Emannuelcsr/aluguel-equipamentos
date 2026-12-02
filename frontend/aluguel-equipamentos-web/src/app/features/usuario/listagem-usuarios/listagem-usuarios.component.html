@@ -1,32 +1,31 @@
 <div class="cabecalho-pagina">
     <div>
         <h2>Usuários</h2>
-        <p>Gerencie os usuários cadastradas no sistema.</p>
+        <p>Gerencie os usuários cadastrados no sistema.</p>
     </div>
-    
+
     <a routerLink="/usuarios/novo" class="botao botao-primario">
-        + Novo usuario
+        	+ Novo usuário
     </a>
-    
+
 </div>
 
 
 <div class="painel-padrao">
 
-    
+
     @if (mensagemErro) {
     <div class="alerta alerta-erro" role="alert">
         <span aria-hidden="true">⚠️</span>
         <span>{{ mensagemErro }}</span>
-        <button type="button" class="botao botao-secundario" (click)="listar(paginaSolicitada)"
-            [disabled]="carregando">
+        <button type="button" class="botao botao-secundario" (click)="listar(paginaSolicitada)" [disabled]="carregando">
             {{ carregando ? 'Carregando...' : 'Tentar novamente' }}
         </button>
     </div>
     }
 
     @if (carregando) {
-    <p>Carregando usuarios...</p>
+    <p>Carregando usuários...</p>
     }
 
     @if (mensagemSucesso) {
@@ -43,7 +42,7 @@
                 <tr>
                     <th>ID</th>
                     <th>NOME DO USUÁRIO</th>
-                    <th>EMAIL DO USUÁRIO</th>
+                    <th>E-MAIL DO USUÁRIO</th>
                     <th>PERFIL</th>
                     <th>SITUAÇÃO</th>
                     <th>AÇÕES</th>
@@ -57,13 +56,16 @@
                     <td>{{ usuario.id }}</td>
                     <td>{{ usuario.nome}}</td>
                     <td>{{ usuario.email}}</td>
-                    <td>{{ usuario.perfil}}</td>
-                     <td>@if(usuario.ativo){
-                        <strong>ATIVO</strong>
-                     }@else {
-                        <strong>DESATIVADO</strong>
-                     }
-                     </td>
+                    <td>
+                        {{ usuario.perfil === 'ADMINISTRADOR' ? 'Administrador' : 'Funcionário' }}
+                    </td>
+                    <td>
+                        @if (usuario.ativo) {
+                        <strong class="status-ativo">ATIVO</strong>
+                        } @else {
+                        <strong class="status-inativo">DESATIVADO</strong>
+                        }
+                    </td>
                     <td>
                         <div class="acoes-tabela">
                             <a class="botao botao-secundario" [routerLink]="['/usuarios/detalhes', usuario.id]">
@@ -77,7 +79,7 @@
                 }@empty {
                 @if (!carregando && !mensagemErro) {
                 <tr>
-                    <td colspan="4 ">Nenhum usuario encontrado.</td>
+                    <td colspan="6">Nenhum usuário encontrado.</td>
                 </tr>
                 }
 
