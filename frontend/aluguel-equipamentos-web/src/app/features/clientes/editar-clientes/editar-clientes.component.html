@@ -8,13 +8,13 @@
 }
 <div class="painel-cadastro">
     @if (mensagemErro) {
-    <div  class="alerta alerta-erro" role="alert">
+    <div class="alerta alerta-erro" role="alert">
         <span aria-hidden="true">⚠️</span>
         <span>{{ mensagemErro }}</span>
     </div>
     }
 
-@if (cliente && !carregando) {
+    @if (cliente && !carregando) {
     <form [formGroup]="formularioAtualizacao" (ngSubmit)="atualizar()">
 
 
@@ -112,7 +112,10 @@
 
             <label for="cep">Cep</label>
             <input id="cep" formControlName="cep" type="text" inputmode="numeric" mask="00000-000"
-                placeholder="Digite seu CEP">
+                placeholder="Digite seu CEP" (blur)="consultarCep()">
+            @if(consultandoCep){
+            <span>Consultando CEP...</span>
+            }
             @if (
             formularioAtualizacao.controls.cep.touched &&
             formularioAtualizacao.controls.cep.invalid
@@ -250,6 +253,6 @@
             </button>
         </div>
     </form>
-}
+    }
 
 </div>

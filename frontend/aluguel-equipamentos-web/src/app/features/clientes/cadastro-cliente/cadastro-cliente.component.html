@@ -160,7 +160,12 @@
 
             <label for="cep">Cep</label>
             <input id="cep" formControlName="cep" type="text" inputmode="numeric" mask="00000-000"
-                placeholder="Digite seu CEP">
+                placeholder="Digite seu CEP" (blur)="consultarCep()">
+
+            @if(consultandoCep){
+                <span>Consultando CEP...</span>
+            }
+
             @if (
             formularioCadastro.controls.cep.touched &&
             formularioCadastro.controls.cep.invalid

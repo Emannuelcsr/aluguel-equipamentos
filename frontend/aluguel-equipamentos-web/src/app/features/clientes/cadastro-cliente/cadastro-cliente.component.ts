@@ -21,6 +21,8 @@ export class CadastroClienteComponent implements OnInit {
   mensagemErro = '';
   mensagemSucesso = '';
   criando = false;
+  cep = false;
+  consultandoCep = false;
 
   constructor(
     private clienteService: ClienteService,
@@ -169,6 +171,45 @@ export class CadastroClienteComponent implements OnInit {
 
         this.mensagemErro =
           erro.error?.mensagens?.[0] ?? 'Não foi possível cadastrar o cliente.';
+      },
+    });
+  }
+
+  consultarCep() {
+    if (this.consultandoCep) {
+      return;
+    }
+
+    if (this.formularioCadastro.controls.cep.invalid) {
+      this.formularioCadastro.controls.cep.markAsTouched();
+      return;
+    }
+
+    const cep = this.formularioCadastro.controls.cep.value;
+    this.mensagemErro = '';
+    this.consultandoCep=true;
+    this.clienteService.consultarCep(cep).subscribe({
+      next: (resposta) => {
+        this.consultandoCep=false;
+        this.formularioCadastro.patchValue({
+          logradouro: resposta.logradouro,
+          complemento: resposta.complemento ?? '',
+          bairro: resposta.bairro,
+          cidade: resposta.cidade,
+          estado: resposta.estado,
+        });
+      },
+      error: (erro) => {
+        this.consultandoCep=false;
+        if (erro.status === 0) {
+          this.mensagemErro =
+            'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
+          return;
+        }
+
+        this.mensagemErro =
+          erro.error?.mensagens?.[0] ??
+          'Não foi possível carregar os dados do endereço.';
       },
     });
   }

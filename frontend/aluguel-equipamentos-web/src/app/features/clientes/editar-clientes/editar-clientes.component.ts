@@ -24,6 +24,8 @@ export class EditarClientesComponent implements OnInit {
   carregando = false;
   id!: number;
   atualizando = false;
+  consultandoCep = false;
+  ultimoCepConsultado = '';
 
   constructor(
     private route: ActivatedRoute,
@@ -102,6 +104,7 @@ export class EditarClientesComponent implements OnInit {
       this.clienteService.buscarPorId(this.id).subscribe({
         next: (cliente) => {
           this.carregando = false;
+          this.ultimoCepConsultado = cliente.cep;
           this.cliente = cliente;
           this.formularioAtualizacao.patchValue({
             nomeRazaoSocial: cliente.nomeRazaoSocial,
@@ -180,6 +183,51 @@ export class EditarClientesComponent implements OnInit {
 
         this.mensagemErro =
           erro.error?.mensagens?.[0] ?? 'Não foi possível editar o cliente.';
+      },
+    });
+  }
+
+
+    consultarCep() {
+    if (this.consultandoCep) {
+      return;
+    }
+
+    if(this.ultimoCepConsultado === this.formularioAtualizacao.controls.cep.value){
+      return;
+    }
+
+    if (this.formularioAtualizacao.controls.cep.invalid) {
+      this.formularioAtualizacao.controls.cep.markAsTouched();
+      return;
+    }
+
+    const cep = this.formularioAtualizacao.controls.cep.value;
+    this.mensagemErro = '';
+    this.consultandoCep=true;
+    this.clienteService.consultarCep(cep).subscribe({
+      next: (resposta) => {
+        this.consultandoCep=false;
+        this.ultimoCepConsultado = cep;
+        this.formularioAtualizacao.patchValue({
+          logradouro: resposta.logradouro,
+          complemento: resposta.complemento ?? '',
+          bairro: resposta.bairro,
+          cidade: resposta.cidade,
+          estado: resposta.estado,
+        });
+      },
+      error: (erro) => {
+        this.consultandoCep=false;
+        if (erro.status === 0) {
+          this.mensagemErro =
+            'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
+          return;
+        }
+
+        this.mensagemErro =
+          erro.error?.mensagens?.[0] ??
+          'Não foi possível carregar os dados do endereço.';
       },
     });
   }
