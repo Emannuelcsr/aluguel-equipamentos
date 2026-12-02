@@ -160,7 +160,7 @@
 
             <label for="cep">Cep</label>
             <input id="cep" formControlName="cep" type="text" inputmode="numeric" mask="00000-000"
-                placeholder="Digite seu CEP" (blur)="consultarCep()">
+                placeholder="Digite seu CEP" (blur)="consultarCep()" [readonly]="consultandoCep">
 
             @if(consultandoCep){
                 <span>Consultando CEP...</span>
@@ -298,7 +298,7 @@
                 Voltar
             </a>
 
-            <button type="submit" class="botao botao-primario" [disabled]="criando">
+            <button type="submit" class="botao botao-primario" [disabled]="criando || consultandoCep">
                 {{ criando ? 'Cadastrando...' : 'Cadastrar cliente' }}
             </button>
         </div>

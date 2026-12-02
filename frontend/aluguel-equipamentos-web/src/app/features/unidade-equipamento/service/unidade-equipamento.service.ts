@@ -5,6 +5,7 @@ import { PaginaResponse } from '../../../shared/pagina-response';
 import { API_URL } from '../../../core/config/api.config';
 
 import { HttpClient } from '@angular/common/http';
+import { AluguelAtualUnidadesResponse } from '../../../core/models/aluguel-atual-unidades-response';
 
 @Injectable({
   providedIn: 'root',
@@ -59,22 +60,21 @@ export class UnidadeEquipamentoService {
     );
   }
 
-listarPorEquipamento(
-  equipamentoId: number,
-  pagina: number,
-  tamanho: number,
-) {
-  return this.http.get<PaginaResponse<UnidadeEquipamentoResponse>>(
-    `${API_URL}/unidades-equipamento/equipamento/${equipamentoId}?page=${pagina}&size=${tamanho}&sort=id,asc`,
-  );
-}
-
-listarDisponiveis(){
-return this.http.get<UnidadeEquipamentoResponse[]>(
-      `${API_URL}/unidades-equipamento/disponiveis`,
+  listarPorEquipamento(equipamentoId: number, pagina: number, tamanho: number) {
+    return this.http.get<PaginaResponse<UnidadeEquipamentoResponse>>(
+      `${API_URL}/unidades-equipamento/equipamento/${equipamentoId}?page=${pagina}&size=${tamanho}&sort=id,asc`,
     );
-
-}
-
   }
 
+  listarDisponiveis() {
+    return this.http.get<UnidadeEquipamentoResponse[]>(
+      `${API_URL}/unidades-equipamento/disponiveis`,
+    );
+  }
+
+  buscarAluguelAtual(id: number) {
+    return this.http.get<AluguelAtualUnidadesResponse>(
+      `${API_URL}/unidades-equipamento/${id}/aluguel-atual`,
+    );
+  }
+}

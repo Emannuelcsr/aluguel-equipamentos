@@ -138,7 +138,7 @@ export class EditarClientesComponent implements OnInit {
     }
   }
   atualizar() {
-    if (this.atualizando) {
+    if (this.atualizando || this.consultandoCep) {
       return;
     }
     if (this.formularioAtualizacao.invalid) {
@@ -187,13 +187,14 @@ export class EditarClientesComponent implements OnInit {
     });
   }
 
-
-    consultarCep() {
+  consultarCep() {
     if (this.consultandoCep) {
       return;
     }
 
-    if(this.ultimoCepConsultado === this.formularioAtualizacao.controls.cep.value){
+    if (
+      this.ultimoCepConsultado === this.formularioAtualizacao.controls.cep.value
+    ) {
       return;
     }
 
@@ -204,10 +205,10 @@ export class EditarClientesComponent implements OnInit {
 
     const cep = this.formularioAtualizacao.controls.cep.value;
     this.mensagemErro = '';
-    this.consultandoCep=true;
+    this.consultandoCep = true;
     this.clienteService.consultarCep(cep).subscribe({
       next: (resposta) => {
-        this.consultandoCep=false;
+        this.consultandoCep = false;
         this.ultimoCepConsultado = cep;
         this.formularioAtualizacao.patchValue({
           logradouro: resposta.logradouro,
@@ -218,7 +219,7 @@ export class EditarClientesComponent implements OnInit {
         });
       },
       error: (erro) => {
-        this.consultandoCep=false;
+        this.consultandoCep = false;
         if (erro.status === 0) {
           this.mensagemErro =
             'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
@@ -231,5 +232,4 @@ export class EditarClientesComponent implements OnInit {
       },
     });
   }
-
 }

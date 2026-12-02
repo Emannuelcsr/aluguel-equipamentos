@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.com.projetosecsr.aluguelequipamentos.compartilhado.paginacao.PaginaResponse;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.request.CadastrarUnidadeEquipamentoRequest;
+import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.response.AluguelAtualUnidadeResponse;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.response.UnidadeEquipamentoResponse;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.service.UnidadeEquipamentoService;
 import jakarta.validation.Valid;
@@ -63,6 +64,16 @@ public class UnidadeEquipamentoController {
 
 		return ResponseEntity.ok(resposta);
 	}
+	
+	
+	@GetMapping("/{id}/aluguel-atual")
+	public ResponseEntity<AluguelAtualUnidadeResponse> buscarAluguelAtual(@PathVariable Long id) {
+
+		AluguelAtualUnidadeResponse response = unidadeEquipamentoService.buscarAluguelAtual(id);
+
+		return ResponseEntity.ok(response);
+	}
+
 	
 	
 	@GetMapping("/equipamento/{equipamentoId}")

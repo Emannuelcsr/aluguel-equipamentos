@@ -21,7 +21,6 @@ export class CadastroClienteComponent implements OnInit {
   mensagemErro = '';
   mensagemSucesso = '';
   criando = false;
-  cep = false;
   consultandoCep = false;
 
   constructor(
@@ -123,7 +122,7 @@ export class CadastroClienteComponent implements OnInit {
   }
 
   cadastrar() {
-    if (this.criando) {
+    if (this.criando || this.consultandoCep) {
       return;
     }
 
@@ -187,10 +186,10 @@ export class CadastroClienteComponent implements OnInit {
 
     const cep = this.formularioCadastro.controls.cep.value;
     this.mensagemErro = '';
-    this.consultandoCep=true;
+    this.consultandoCep = true;
     this.clienteService.consultarCep(cep).subscribe({
       next: (resposta) => {
-        this.consultandoCep=false;
+        this.consultandoCep = false;
         this.formularioCadastro.patchValue({
           logradouro: resposta.logradouro,
           complemento: resposta.complemento ?? '',
@@ -200,7 +199,7 @@ export class CadastroClienteComponent implements OnInit {
         });
       },
       error: (erro) => {
-        this.consultandoCep=false;
+        this.consultandoCep = false;
         if (erro.status === 0) {
           this.mensagemErro =
             'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';

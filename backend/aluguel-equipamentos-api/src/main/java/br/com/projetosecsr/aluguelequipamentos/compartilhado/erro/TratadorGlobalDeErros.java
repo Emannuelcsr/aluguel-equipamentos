@@ -28,7 +28,13 @@ import br.com.projetosecsr.aluguelequipamentos.cliente.excecao.EstadoInvalidoExc
 import br.com.projetosecsr.aluguelequipamentos.cliente.excecao.NomeFantasiaNaoPermitidoException;
 import br.com.projetosecsr.aluguelequipamentos.compartilhado.paginacao.excecao.PaginaInvalidaException;
 import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.ConfirmacaoDevolucaoObrigatoriaException;
+import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.DevolucaoAnteriorRetiradaException;
+import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.DevolucaoAntesDataInicialException;
+import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.DevolucaoJaRealizadaException;
 import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.DevolucaoNaoEncontradaException;
+import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.ItemDevolucaoDuplicadoException;
+import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.ItensDevolucaoDivergentesException;
+import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.StatusUnidadeInvalidoParaDevolucaoException;
 import br.com.projetosecsr.aluguelequipamentos.equipamento.excecao.EquipamentoJaAtivoException;
 import br.com.projetosecsr.aluguelequipamentos.equipamento.excecao.EquipamentoJaInativoException;
 import br.com.projetosecsr.aluguelequipamentos.equipamento.excecao.EquipamentoNaoEncontradoException;
@@ -51,6 +57,7 @@ import br.com.projetosecsr.aluguelequipamentos.retirada.excecao.RetiradaJaRealiz
 import br.com.projetosecsr.aluguelequipamentos.retirada.excecao.RetiradaNaoEncontradaException;
 import br.com.projetosecsr.aluguelequipamentos.retirada.excecao.UnidadeInativaParaRetiradaException;
 import br.com.projetosecsr.aluguelequipamentos.retirada.excecao.UnidadeIndisponivelParaRetiradaException;
+import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.excecao.AluguelAtualUnidadeNaoEncontradoException;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.excecao.OperacaoInvalidaException;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.excecao.UnidadeEquipamentoJaAtivaException;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.excecao.UnidadeEquipamentoJaInativaException;
@@ -65,12 +72,6 @@ import br.com.projetosecsr.aluguelequipamentos.usuario.excecao.SenhaAtualIncorre
 import br.com.projetosecsr.aluguelequipamentos.usuario.excecao.UsuarioJaAtivoException;
 import br.com.projetosecsr.aluguelequipamentos.usuario.excecao.UsuarioJaInativoException;
 import br.com.projetosecsr.aluguelequipamentos.usuario.excecao.UsuarioNaoEncontradoException;
-import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.DevolucaoAnteriorRetiradaException;
-import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.DevolucaoAntesDataInicialException;
-import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.DevolucaoJaRealizadaException;
-import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.ItemDevolucaoDuplicadoException;
-import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.ItensDevolucaoDivergentesException;
-import br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.StatusUnidadeInvalidoParaDevolucaoException;
 import jakarta.servlet.http.HttpServletRequest;
 
 @RestControllerAdvice
@@ -200,13 +201,14 @@ public class TratadorGlobalDeErros {
 
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
 	}
-	
+
 	@ExceptionHandler({ DevolucaoNaoEncontradaException.class })
 	public ResponseEntity<ErroResponse> tratarDevolucaoNaoEncontrado(DevolucaoNaoEncontradaException excecao,
 			HttpServletRequest requisicao) {
 
-		ErroResponse resposta = new ErroResponse(Instant.now(), HttpStatus.NOT_FOUND.value(), "Devolução não encontrada",
-				List.of(excecao.getMessage()), requisicao.getRequestURI(), "DEVOLUCAO_NAO_ENCONTRADA");
+		ErroResponse resposta = new ErroResponse(Instant.now(), HttpStatus.NOT_FOUND.value(),
+				"Devolução não encontrada", List.of(excecao.getMessage()), requisicao.getRequestURI(),
+				"DEVOLUCAO_NAO_ENCONTRADA");
 
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
 	}
@@ -568,69 +570,51 @@ public class TratadorGlobalDeErros {
 
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
 	}
-	
-	
-	
+
 	@ExceptionHandler(ConfirmacaoDevolucaoObrigatoriaException.class)
 	public ResponseEntity<ErroResponse> tratarConfirmacaoDevolucaoObrigatoria(
-	        ConfirmacaoDevolucaoObrigatoriaException excecao,
-	        HttpServletRequest requisicao) {
+			ConfirmacaoDevolucaoObrigatoriaException excecao, HttpServletRequest requisicao) {
 
-	    ErroResponse resposta = new ErroResponse(
-	            Instant.now(),
-	            HttpStatus.BAD_REQUEST.value(),
-	            "Confirmação da devolução obrigatória",
-	            List.of(excecao.getMessage()),
-	            requisicao.getRequestURI(),
-	            "CONFIRMACAO_DEVOLUCAO_OBRIGATORIA"
-	    );
+		ErroResponse resposta = new ErroResponse(Instant.now(), HttpStatus.BAD_REQUEST.value(),
+				"Confirmação da devolução obrigatória", List.of(excecao.getMessage()), requisicao.getRequestURI(),
+				"CONFIRMACAO_DEVOLUCAO_OBRIGATORIA");
 
-	    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(resposta);
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(resposta);
 	}
-	
-	
-	@ExceptionHandler({
-	    ItemDevolucaoDuplicadoException.class,
-	    ItensDevolucaoDivergentesException.class,
-	    br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.ObservacaoObrigatoriaException.class
-	})
-	public ResponseEntity<ErroResponse> tratarDadosDevolucaoInvalidos(
-	        RuntimeException excecao,
-	        HttpServletRequest requisicao) {
 
-	    ErroResponse resposta = new ErroResponse(
-	            Instant.now(),
-	            HttpStatus.BAD_REQUEST.value(),
-	            "Dados da devolução inválidos",
-	            List.of(excecao.getMessage()),
-	            requisicao.getRequestURI(),
-	            "DADOS_DEVOLUCAO_INVALIDOS"
-	    );
+	@ExceptionHandler({ ItemDevolucaoDuplicadoException.class, ItensDevolucaoDivergentesException.class,
+			br.com.projetosecsr.aluguelequipamentos.devolucao.excecao.ObservacaoObrigatoriaException.class })
+	public ResponseEntity<ErroResponse> tratarDadosDevolucaoInvalidos(RuntimeException excecao,
+			HttpServletRequest requisicao) {
 
-	    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(resposta);
+		ErroResponse resposta = new ErroResponse(Instant.now(), HttpStatus.BAD_REQUEST.value(),
+				"Dados da devolução inválidos", List.of(excecao.getMessage()), requisicao.getRequestURI(),
+				"DADOS_DEVOLUCAO_INVALIDOS");
+
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(resposta);
 	}
-	
-	@ExceptionHandler({
-	    DevolucaoAnteriorRetiradaException.class,
-	    DevolucaoAntesDataInicialException.class,
-	    DevolucaoJaRealizadaException.class,
-	    StatusUnidadeInvalidoParaDevolucaoException.class
-	})
-	public ResponseEntity<ErroResponse> tratarOperacaoDevolucaoInvalida(
-	        RuntimeException excecao,
-	        HttpServletRequest requisicao) {
 
-	    ErroResponse resposta = new ErroResponse(
-	            Instant.now(),
-	            HttpStatus.CONFLICT.value(),
-	            "Operação de devolução inválida",
-	            List.of(excecao.getMessage()),
-	            requisicao.getRequestURI(),
-	            "OPERACAO_DEVOLUCAO_INVALIDA"
-	    );
+	@ExceptionHandler({ DevolucaoAnteriorRetiradaException.class, DevolucaoAntesDataInicialException.class,
+			DevolucaoJaRealizadaException.class, StatusUnidadeInvalidoParaDevolucaoException.class })
+	public ResponseEntity<ErroResponse> tratarOperacaoDevolucaoInvalida(RuntimeException excecao,
+			HttpServletRequest requisicao) {
 
-	    return ResponseEntity.status(HttpStatus.CONFLICT).body(resposta);
+		ErroResponse resposta = new ErroResponse(Instant.now(), HttpStatus.CONFLICT.value(),
+				"Operação de devolução inválida", List.of(excecao.getMessage()), requisicao.getRequestURI(),
+				"OPERACAO_DEVOLUCAO_INVALIDA");
+
+		return ResponseEntity.status(HttpStatus.CONFLICT).body(resposta);
 	}
-	
+
+	@ExceptionHandler(AluguelAtualUnidadeNaoEncontradoException.class)
+	public ResponseEntity<ErroResponse> tratarAluguelAtualUnidadeNaoEncontrado(
+			AluguelAtualUnidadeNaoEncontradoException excecao, HttpServletRequest request) {
+
+		ErroResponse erro = new ErroResponse(Instant.now(), HttpStatus.NOT_FOUND.value(),
+				"Aluguel atual não encontrado", List.of(excecao.getMessage()), request.getRequestURI(),
+				"ALUGUEL_ATUAL_UNIDADE_NAO_ENCONTRADO");
+
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
+	}
 
 }

@@ -14,13 +14,18 @@ import br.com.projetosecsr.aluguelequipamentos.equipamento.entidade.Equipamento;
 import br.com.projetosecsr.aluguelequipamentos.equipamento.excecao.EquipamentoJaInativoException;
 import br.com.projetosecsr.aluguelequipamentos.equipamento.excecao.EquipamentoNaoEncontradoException;
 import br.com.projetosecsr.aluguelequipamentos.equipamento.repository.EquipamentoRepository;
+import br.com.projetosecsr.aluguelequipamentos.reserva.entidade.Reserva;
+import br.com.projetosecsr.aluguelequipamentos.reserva.entidade.StatusReserva;
+import br.com.projetosecsr.aluguelequipamentos.reserva.repository.ItemReservaRepository;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.entidade.StatusUnidadeEquipamento;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.entidade.UnidadeEquipamento;
+import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.excecao.AluguelAtualUnidadeNaoEncontradoException;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.excecao.UnidadeEquipamentoJaAtivaException;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.excecao.UnidadeEquipamentoJaInativaException;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.excecao.UnidadeEquipamentoNaoEncontradoException;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.repository.UnidadeEquipamentoRepository;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.request.CadastrarUnidadeEquipamentoRequest;
+import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.response.AluguelAtualUnidadeResponse;
 import br.com.projetosecsr.aluguelequipamentos.unidadeequipamento.response.UnidadeEquipamentoResponse;
 
 @Service
@@ -29,11 +34,14 @@ public class UnidadeEquipamentoService {
 	private final UnidadeEquipamentoRepository unidadeEquipamentoRepository;
 
 	private final EquipamentoRepository equipamentoRepository;
+	
+	private final ItemReservaRepository itemReservaRepository;
 
 	public UnidadeEquipamentoService(UnidadeEquipamentoRepository unidadeEquipamentoRepository,
-			EquipamentoRepository equipamentoRepository) {
+			EquipamentoRepository equipamentoRepository, ItemReservaRepository itemReservaRepository) {
 		this.unidadeEquipamentoRepository = unidadeEquipamentoRepository;
 		this.equipamentoRepository = equipamentoRepository;
+		this.itemReservaRepository = itemReservaRepository;
 	}
 
 	private PaginaResponse<UnidadeEquipamentoResponse> converterPagina(Page<UnidadeEquipamentoResponse> pagina) {
@@ -134,6 +142,24 @@ public class UnidadeEquipamentoService {
 
 		return converterPagina(paginaDeRespostas);
 
+	}
+	
+	
+	@Transactional(readOnly = true)
+	public AluguelAtualUnidadeResponse buscarAluguelAtual (Long id) {
+
+		Optional<Reserva>  reserva = itemReservaRepository.buscarReservaPorUnidadeEStatus(id, StatusReserva.EM_ANDAMENTO);
+		
+		if (reserva.isEmpty()) {
+
+			throw new AluguelAtualUnidadeNaoEncontradoException();
+		}
+
+		Reserva reservaEncontrada = reserva.get();	
+		
+		AluguelAtualUnidadeResponse resposta = AluguelAtualUnidadeResponse.de(reservaEncontrada);
+
+		return resposta;
 	}
 	
 	

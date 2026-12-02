@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { UnidadeEquipamentoService } from '../service/unidade-equipamento.service';
 import { UnidadeEquipamentoResponse } from '../../../core/models/unidade-equipamento-response';
 import { DatePipe } from '@angular/common';
+import { AluguelAtualUnidadesResponse } from '../../../core/models/aluguel-atual-unidades-response';
 
 @Component({
   selector: 'app-detalhes-unidade-equipamento',
@@ -21,6 +22,7 @@ export class DetalhesUnidadeEquipamentoComponent implements OnInit {
   desativando = false;
   ativando = false;
   manutencao = false;
+  aluguelAtual: AluguelAtualUnidadesResponse | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -56,6 +58,9 @@ export class DetalhesUnidadeEquipamentoComponent implements OnInit {
         this.mensagemErro = '';
         this.carregando = false;
         this.unidadeEquipamento = resposta;
+        if (this.unidadeEquipamento.status === 'ALUGADO') {
+          this.buscarAluguelAtual();
+        }
       },
       error: (erro) => {
         this.carregando = false;
@@ -93,8 +98,7 @@ export class DetalhesUnidadeEquipamentoComponent implements OnInit {
       .subscribe({
         next: (resposta) => {
           this.mensagemErro = '';
-          this.mensagemSucesso =
-            'Unidade desativada com sucesso!';
+          this.mensagemSucesso = 'Unidade desativada com sucesso!';
           this.desativando = false;
           this.unidadeEquipamento.ativo = resposta.ativo;
         },
@@ -229,5 +233,28 @@ export class DetalhesUnidadeEquipamentoComponent implements OnInit {
             '	Não foi possível liberar a unidade da manutenção.';
         },
       });
+  }
+
+  buscarAluguelAtual() {
+
+    
+    this.mensagemErro = '';
+    this.unidadeEquipamentoService.buscarAluguelAtual(this.id).subscribe({
+      next: (resposta) => {
+        this.aluguelAtual = resposta;
+      },
+      error: (erro) => {
+        
+        if (erro.status === 0) {
+          this.mensagemErro =
+            'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
+          return;
+        }
+
+        this.mensagemErro =
+          erro.error?.mensagens?.[0] ??
+          'Não foi possível consultar o aluguel atual da unidade.';
+      },
+    });
   }
 }

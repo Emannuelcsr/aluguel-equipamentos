@@ -63,6 +63,20 @@
         {{ manutencao ? 'Liberando...' : 'Liberar da manutenção' }}
     </button>
     }
+
+
+    @if (aluguelAtual) {
+    <h3>Aluguel atual</h3>
+
+    <p>Reserva: {{ aluguelAtual.reservaId }}</p>
+
+    <p>Cliente: {{ aluguelAtual.clienteNome }}</p>
+
+    <p>Data inicial: {{ aluguelAtual.dataInicial | date:'dd/MM/yyyy' }}</p>
+
+    <p>Previsão de devolução: {{ aluguelAtual.dataFinal | date:'dd/MM/yyyy' }}</p>
+    }
+
 </div>
 
 
