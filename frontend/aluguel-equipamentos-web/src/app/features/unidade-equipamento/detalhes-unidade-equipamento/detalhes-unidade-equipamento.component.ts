@@ -79,7 +79,7 @@ export class DetalhesUnidadeEquipamentoComponent implements OnInit {
       return;
     }
 
-    const confirmou = confirm('Deseja realmente desativar este equipamento?');
+    const confirmou = confirm('Deseja realmente desativar esta unidade?');
 
     if (!confirmou) {
       return;
@@ -94,7 +94,7 @@ export class DetalhesUnidadeEquipamentoComponent implements OnInit {
         next: (resposta) => {
           this.mensagemErro = '';
           this.mensagemSucesso =
-            'Unidade de equipamento desativado com sucesso!';
+            'Unidade desativada com sucesso!';
           this.desativando = false;
           this.unidadeEquipamento.ativo = resposta.ativo;
         },
@@ -119,7 +119,7 @@ export class DetalhesUnidadeEquipamentoComponent implements OnInit {
       return;
     }
 
-    const confirmou = confirm('Deseja realmente ativar este equipamento?');
+    const confirmou = confirm('Deseja realmente ativar esta unidade?');
 
     if (!confirmou) {
       return;
@@ -130,8 +130,8 @@ export class DetalhesUnidadeEquipamentoComponent implements OnInit {
     this.unidadeEquipamentoService.ativarUnidadeEquipamento(this.id).subscribe({
       next: (resposta) => {
         this.mensagemErro = '';
-        this.mensagemSucesso = 'Equipamento ativado com sucesso!';
-        this.manutencao = false;
+        this.mensagemSucesso = 'Unidade ativada com sucesso!';
+        this.ativando = false;
         this.unidadeEquipamento.ativo = resposta.ativo;
       },
       error: (erro) => {
@@ -157,7 +157,7 @@ export class DetalhesUnidadeEquipamentoComponent implements OnInit {
     }
 
     const confirmou = confirm(
-      'Deseja realmente enviar este equipamento para manutenção?',
+      'Deseja realmente enviar esta unidade para manutenção?',
     );
 
     if (!confirmou) {
@@ -197,7 +197,7 @@ export class DetalhesUnidadeEquipamentoComponent implements OnInit {
       return;
     }
     const confirmou = confirm(
-      'Deseja realmente liberar este equipamento da manutenção?',
+      'Deseja realmente liberar esta unidade da manutenção?',
     );
 
     if (!confirmou) {

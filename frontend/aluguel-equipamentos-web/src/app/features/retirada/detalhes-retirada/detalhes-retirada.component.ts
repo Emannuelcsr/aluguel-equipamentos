@@ -6,7 +6,7 @@ import { RetiradaService } from '../service/retirada.service';
 
 @Component({
   selector: 'app-detalhes-retirada',
-  imports: [DatePipe, RouterLink],
+  imports: [RouterLink],
   templateUrl: './detalhes-retirada.component.html',
   styleUrl: './detalhes-retirada.component.scss',
 })
@@ -54,7 +54,7 @@ export class DetalhesRetiradaComponent implements OnInit {
         },
       });
     } else {
-      this.mensagemErro = 'ID da retirada não informada.';
+      this.mensagemErro = 'ID da retirada não informado.';
     }
   }
 }

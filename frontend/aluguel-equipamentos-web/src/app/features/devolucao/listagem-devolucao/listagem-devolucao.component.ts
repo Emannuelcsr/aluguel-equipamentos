@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { DevolucaoResponse } from '../../../core/models/devolucao-response';
 import { DevolucaoService } from '../service/devolucao.service';
 import { ReservaService } from '../../reserva/service/reserva.service';
 import { ReservaResponse } from '../../../core/models/reserva-response';
@@ -86,7 +85,7 @@ export class ListagemDevolucaoComponent implements OnInit {
 
         this.mensagemErro =
           erro.error?.mensagens?.[0] ??
-          'Não foi possível listar as devolucoes.';
+          'Não foi possível listar as devoluções.';
       },
     });
   }
@@ -115,7 +114,7 @@ export class ListagemDevolucaoComponent implements OnInit {
       .listarAlugadas(paginaAlugada, this.tamanhoPaginaAlugada)
       .subscribe({
         next: (resposta) => {
-          console.log(resposta);
+          
           this.carregandoAlugada = false;
           this.reservasAlugadas = resposta.conteudo;
           this.totalPaginasAlugada = resposta.totalPaginas;
@@ -134,7 +133,7 @@ export class ListagemDevolucaoComponent implements OnInit {
 
           this.mensagemErroAlugada =
             erro.error?.mensagens?.[0] ??
-            'Não foi possível listar as reservas Alugadas.';
+            'Não foi possível listar as reservas alugadas.';
         },
       });
   }

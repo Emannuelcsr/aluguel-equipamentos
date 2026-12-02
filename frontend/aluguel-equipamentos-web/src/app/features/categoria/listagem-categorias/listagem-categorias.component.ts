@@ -1,8 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CategoriaResponse } from '../../../core/models/categoria-response';
 import { CategoriaService } from '../service/categoria.service';
-import { ReactiveFormsModule } from '@angular/forms';
-import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { RouterLink } from '@angular/router';
 import { AutenticacaoService } from '../../../core/services/autenticacao.service';
 

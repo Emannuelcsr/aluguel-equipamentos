@@ -70,7 +70,7 @@ export class DetalhesReservaComponent  implements OnInit{
         },
       });
     } else {
-      this.mensagemErro = 'ID da reserva não informada.';
+      this.mensagemErro = 'ID da reserva não informado.';
     }
   }
 

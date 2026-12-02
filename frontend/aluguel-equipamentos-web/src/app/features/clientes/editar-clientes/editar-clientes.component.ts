@@ -158,6 +158,7 @@ export class EditarClientesComponent implements OnInit {
     };
 
     this.atualizando = true;
+    this.mensagemErro = '';
     this.clienteService.editarCliente(this.id, dadosAtualizacao).subscribe({
       next: () => {
         this.atualizando = false;
@@ -183,8 +184,4 @@ export class EditarClientesComponent implements OnInit {
     });
   }
 
-  voltar(){
-
-    
-  }
 }

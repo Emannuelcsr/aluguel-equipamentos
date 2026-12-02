@@ -174,7 +174,7 @@ export class ListagemUnidadesEquipamentoComponent implements OnInit {
     this.cadastrandoUnidade = true;
 
     this.unidadeEquipamentoService.cadastrar(dadosCadastro).subscribe({
-      next: (resposta) => {
+      next: () => {
         this.cadastrandoUnidade = false;
         this.fecharModalCadastro();
 
@@ -183,6 +183,13 @@ export class ListagemUnidadesEquipamentoComponent implements OnInit {
       },
       error: (erro) => {
         this.cadastrandoUnidade = false;
+        this.mensagemSucesso = '';
+
+        if (erro.status === 0) {
+          this.mensagemErro =
+            'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
+          return;
+        }
 
         this.mensagemErro =
           erro.error?.mensagens?.[0] ?? 'Não foi possível cadastrar a unidade.';

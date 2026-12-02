@@ -110,7 +110,6 @@ export class ListagemRetiradasComponent implements OnInit {
 
     this.reservaService.listarAprovadas(paginaAprovada, this.tamanhoPaginaAprovada).subscribe({
       next: (resposta) => {
-        console.log(resposta)
         this.carregandoAprovada = false;
         this.reservaAprovada = resposta.conteudo;
         this.totalPaginasAprovada = resposta.totalPaginas;

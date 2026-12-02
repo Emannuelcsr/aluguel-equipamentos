@@ -59,11 +59,11 @@
                 Detalhes
               </a>
 
-              @if (ehAdministrador) {
+
               <a class="botao botao-editar" [routerLink]="['/clientes/editar', cliente.id]">
                 Editar
               </a>
-              }
+
             </div>
           </td>
         </tr>
@@ -85,9 +85,15 @@
       ← Voltar
     </button>
 
+    @if (totalPaginas > 0) {
     <span class="informacao-pagina">
       Página {{ paginaAtual }} de {{ totalPaginas }}
     </span>
+    } @else {
+    <span class="informacao-pagina">
+      Nenhuma página disponível
+    </span>
+    }
 
     <button type="button" class="botao botao-secundario" (click)="proximaPagina()"
       [disabled]="ultimaPagina || carregando">

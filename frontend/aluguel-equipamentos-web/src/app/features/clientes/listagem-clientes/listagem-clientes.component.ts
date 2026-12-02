@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ClienteService } from '../service/cliente.service';
-import { ClienteResponse } from '../../../core/models/cliente-response';
 import { RouterLink } from '@angular/router';
-import { AutenticacaoService } from '../../../core/services/autenticacao.service';
+import { ClienteResumoResponse } from '../../../core/models/cliente-resumo-response';
 
 @Component({
   selector: 'app-listagem-clientes',
@@ -11,7 +10,7 @@ import { AutenticacaoService } from '../../../core/services/autenticacao.service
   styleUrl: './listagem-clientes.component.scss',
 })
 export class ListagemClientesComponent implements OnInit {
-  clientes: ClienteResponse[] = [];
+  clientes: ClienteResumoResponse[] = [];
   mensagemSucesso = '';
   mensagemErro = '';
   paginaAtual = 1;
@@ -22,18 +21,13 @@ export class ListagemClientesComponent implements OnInit {
   totalElementos = 0;
   carregando = false;
   paginaSolicitada = 1;
-  ehAdministrador = false;
+
 
   constructor(
     private clienteService: ClienteService,
-    private autenticacaoService: AutenticacaoService,
   ) {}
   ngOnInit(): void {
-    if (this.autenticacaoService.obterUsuario()?.perfil === 'ADMINISTRADOR') {
-      this.ehAdministrador = true;
-    } else {
-      this.ehAdministrador = false;
-    }
+
 
     this.mensagemSucesso = history.state.mensagemSucesso ?? '';
 

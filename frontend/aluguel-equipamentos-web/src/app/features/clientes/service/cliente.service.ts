@@ -14,7 +14,7 @@ export class ClienteService {
   constructor(private http: HttpClient) {}
 
   listar(pagina: number, tamanho: number) {
-    return this.http.get<PaginaResponse<ClienteResponse>>(
+    return this.http.get<PaginaResponse<ClienteResumoResponse>>(
       `${API_URL}/clientes?page=${pagina}&size=${tamanho}&sort=id,asc`,
     );
   }

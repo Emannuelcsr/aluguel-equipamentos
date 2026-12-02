@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { ReservaResponse } from '../../../core/models/reserva-response';
+
 import {
   FormControl,
   FormGroup,
-  NgSelectOption,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
@@ -36,7 +35,7 @@ export class CadastroReservaComponent implements OnInit {
   mensagemErro = '';
   mensagemSucesso = '';
   criando = false;
-  reservas: ReservaResponse[] = [];
+
   unidades: UnidadeEquipamentoResponse[] = [];
   listando = false;
   clientes: ClienteResumoResponse[] = [];
@@ -189,7 +188,7 @@ carregarClientes(){
     this.criando = true;
 
     this.reservaService.cadastrar(reserva).subscribe({
-      next: (resposta) => {
+      next: () => {
         this.criando = false;
 
         this.router.navigate(['/reservas'], {

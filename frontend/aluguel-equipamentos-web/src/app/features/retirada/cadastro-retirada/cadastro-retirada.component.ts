@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   FormArray,
   FormControl,
@@ -17,11 +17,11 @@ import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-cadastro-retirada',
-imports: [ReactiveFormsModule, DatePipe],
+  imports: [ReactiveFormsModule, DatePipe],
   templateUrl: './cadastro-retirada.component.html',
   styleUrl: './cadastro-retirada.component.scss',
 })
-export class CadastroRetiradaComponent {
+export class CadastroRetiradaComponent implements OnInit {
   mensagemErro = '';
   reserva: ReservaResponse | null = null;
   cadastrando = false;
@@ -120,7 +120,14 @@ export class CadastroRetiradaComponent {
         });
       },
       error: (erro) => {
-        this.mensagemErro = 'Não foi possível carregar a reserva.';
+        if (erro.status === 0) {
+          this.mensagemErro =
+            'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
+          return;
+        }
+
+        this.mensagemErro =
+          erro.error?.mensagens?.[0] ?? 'Não foi possível carregar a reserva.';
       },
     });
 
@@ -185,7 +192,7 @@ export class CadastroRetiradaComponent {
 
     this.cadastrando = true;
     this.retiradaService.cadastrar(dadosRetirada).subscribe({
-      next: (resposta) => {
+      next: () => {
         this.cadastrando = false;
 
         this.router.navigate(['/retiradas'], {
@@ -196,6 +203,13 @@ export class CadastroRetiradaComponent {
       },
       error: (erro) => {
         this.cadastrando = false;
+
+        if (erro.status === 0) {
+          this.mensagemErro =
+            'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
+          return;
+        }
+
         this.mensagemErro =
           erro.error?.mensagens?.[0] ??
           'Não foi possível registrar a retirada.';

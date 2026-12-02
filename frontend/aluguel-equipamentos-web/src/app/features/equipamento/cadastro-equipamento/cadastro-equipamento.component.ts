@@ -106,7 +106,7 @@ export class CadastroEquipamentoComponent implements OnInit {
     this.mensagemErro = '';
     this.criando = true;
     this.equipamentoService.cadastrar(equipamento).subscribe({
-      next: (resposta) => {
+      next: () => {
         this.criando = false;
 
         this.router.navigate(['/equipamentos'], {

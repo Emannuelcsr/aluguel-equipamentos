@@ -1,15 +1,17 @@
 import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { CategoriaService } from '../service/categoria.service';
 import { CadastrarCategoriaRequest } from '../../../core/models/cadastrar-categoria-request';
-import {  provideNgxMask } from 'ngx-mask';
-
 
 @Component({
   selector: 'app-categoria',
-    imports: [ReactiveFormsModule, RouterLink],
-  providers: [provideNgxMask()],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './categoria.component.html',
   styleUrl: './categoria.component.scss',
 })
@@ -59,17 +61,16 @@ export class CadastroCategoriaComponent {
     this.mensagemErro = '';
     this.criando = true;
     this.categoriaService.cadastrar(categoria).subscribe({
-      next:(resposta)=>{
-         this.criando = false;
+      next: () => {
+        this.criando = false;
 
         this.router.navigate(['/categorias'], {
           state: {
             mensagemSucesso: 'Categoria cadastrada com sucesso!',
           },
         });
-
       },
-      error:(erro)=>{
+      error: (erro) => {
         this.criando = false;
         if (erro.status === 0) {
           this.mensagemErro =
@@ -77,10 +78,9 @@ export class CadastroCategoriaComponent {
           return;
         }
         this.mensagemErro =
-          erro.error?.mensagens?.[0] ?? 'Não foi possível cadastrar a categoria.';
+          erro.error?.mensagens?.[0] ??
+          'Não foi possível cadastrar a categoria.';
       },
-      
     });
   }
 }
-

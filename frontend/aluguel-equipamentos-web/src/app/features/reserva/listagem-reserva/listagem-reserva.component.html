@@ -39,7 +39,7 @@
                 <tr>
                     <th>ID</th>
                     <th>NOME DO CLIENTE</th>
-                    <th>PERIODO</th>
+                    <th>PERÍODO</th>
                     <th>STATUS</th>
                     <th>VALOR TOTAL</th>
                     <th>AÇÕES</th>
@@ -58,13 +58,12 @@
                         {{ reserva.dataFinal | date:'dd/MM/yyyy':'UTC' }}
                     </td>
                     <td>
-                        <span class="status-reserva" 
-                            [class.status-aprovada]="reserva.status === 'APROVADA'"
+                        <span class="status-reserva" [class.status-aprovada]="reserva.status === 'APROVADA'"
                             [class.status-rejeitada]="reserva.status === 'REJEITADA'"
                             [class.status-cancelada]="reserva.status === 'CANCELADA'"
                             [class.status-em-andamento]="reserva.status === 'EM_ANDAMENTO'"
                             [class.status-finalizada]="reserva.status === 'FINALIZADA'">
-                            {{ reserva.status }}
+                            {{ reserva.status.replaceAll('_', ' ') }}
                         </span>
                     </td>
                     <td>{{ reserva.valorTotal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
@@ -82,7 +81,7 @@
                 }@empty {
                 @if (!carregando && !mensagemErro) {
                 <tr>
-                    <td colspan="6 ">Nenhuma reserva encontrada.</td>
+                    <td colspan="6">Nenhuma reserva encontrada.</td>
                 </tr>
                 }
 

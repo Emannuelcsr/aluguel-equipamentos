@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ClienteService } from '../service/cliente.service';
 import {
   FormControl,
@@ -7,10 +7,8 @@ import {
   Validators,
 } from '@angular/forms';
 import { CadastrarClienteRequest } from '../../../core/models/cadastrar-cliente-request';
-import { ClienteResponse } from '../../../core/models/cliente-response';
-import { Router } from '@angular/router';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cadastro-cliente',
@@ -19,7 +17,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './cadastro-cliente.component.html',
   styleUrl: './cadastro-cliente.component.scss',
 })
-export class CadastroClienteComponent {
+export class CadastroClienteComponent implements OnInit {
   mensagemErro = '';
   mensagemSucesso = '';
   criando = false;
@@ -152,7 +150,7 @@ export class CadastroClienteComponent {
     this.mensagemErro = '';
     this.criando = true;
     this.clienteService.cadastrar(cliente).subscribe({
-      next: (resposta) => {
+      next: () => {
         this.criando = false;
 
         this.router.navigate(['/clientes'], {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   FormArray,
   FormControl,
@@ -7,7 +7,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { ReservaResponse } from '../../../core/models/reserva-response';
-import { CondicaoFisicaRetirada } from '../../../core/models/condicao-fisica-enum';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ReservaService } from '../../reserva/service/reserva.service';
 import { DevolucaoService } from '../service/devolucao.service';
@@ -21,7 +20,7 @@ import { CondicaoFisicaDevolucao } from '../../../core/models/condicao-fisica-de
   templateUrl: './cadastro-devolucao.component.html',
   styleUrl: './cadastro-devolucao.component.scss',
 })
-export class CadastroDevolucaoComponent {
+export class CadastroDevolucaoComponent implements OnInit {
   mensagemErro = '';
   reserva: ReservaResponse | null = null;
   cadastrando = false;
@@ -65,7 +64,14 @@ export class CadastroDevolucaoComponent {
         });
       },
       error: (erro) => {
-        this.mensagemErro = 'Não foi possível carregar a reserva.';
+        if (erro.status === 0) {
+          this.mensagemErro =
+            'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
+          return;
+        }
+
+        this.mensagemErro =
+          erro.error?.mensagens?.[0] ?? 'Não foi possível carregar a reserva.';
       },
     });
   }
@@ -109,7 +115,7 @@ export class CadastroDevolucaoComponent {
 
     this.cadastrando = true;
     this.devolucaoService.cadastrar(dadosDevolucao).subscribe({
-      next: (resposta) => {
+      next: () => {
         this.cadastrando = false;
 
         this.router.navigate(['/devolucoes'], {
@@ -120,6 +126,13 @@ export class CadastroDevolucaoComponent {
       },
       error: (erro) => {
         this.cadastrando = false;
+
+        if (erro.status === 0) {
+          this.mensagemErro =
+            'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
+          return;
+        }
+
         this.mensagemErro =
           erro.error?.mensagens?.[0] ??
           'Não foi possível registrar a devolução.';

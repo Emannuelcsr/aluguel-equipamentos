@@ -1,7 +1,7 @@
 <div class="cabecalho-pagina">
     <div>
         <h2>Devoluções</h2>
-        <p>Gerencie as devolucoes cadastradas no sistema.</p>
+        <p>Gerencie as devoluções cadastradas no sistema.</p>
     </div>
 </div>
 
@@ -39,7 +39,7 @@
                 <tr>
                     <th>ID</th>
                     <th>NOME DO CLIENTE</th>
-                    <th>PERIODO</th>
+                    <th>PERÍODO</th>
                     <th>STATUS</th>
                     <th>VALOR TOTAL</th>
                     <th>AÇÕES</th>
@@ -57,15 +57,12 @@
                         a
                         {{ reserva.dataFinal | date:'dd/MM/yyyy':'UTC' }}
                     </td>
-                    <td>
-                        <span class="status-reserva" [class.status-Alugada]="reserva.status === 'Alugada'"
-                            [class.status-rejeitada]="reserva.status === 'REJEITADA'"
-                            [class.status-cancelada]="reserva.status === 'CANCELADA'"
-                            [class.status-em-andamento]="reserva.status === 'EM_ANDAMENTO'"
-                            [class.status-finalizada]="reserva.status === 'FINALIZADA'">
-                            {{ reserva.status }}
-                        </span>
-                    </td>
+<td>
+    <span class="status-reserva"
+        [class.status-em-andamento]="reserva.status === 'EM_ANDAMENTO'">
+        {{ reserva.status.replaceAll('_', ' ') }}
+    </span>
+</td>
                     <td>{{ reserva.valorTotal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
 
                     <td>
@@ -85,7 +82,7 @@
                 }@empty {
                 @if (!carregandoAlugada && !mensagemErroAlugada) {
                 <tr>
-                    <td colspan="6 ">Nenhuma reserva encontrada.</td>
+                    <td colspan="6">Nenhuma reserva encontrada.</td>
                 </tr>
                 }
 
@@ -122,7 +119,7 @@
 
 <div class="painel-padrao">
 
-    <h3> Devolucoes realizadas </h3>
+    <h3> devoluções realizadas </h3>
 
     @if (mensagemErro) {
     <div class="alerta alerta-erro" role="alert">
@@ -135,7 +132,7 @@
     }
 
     @if (carregando) {
-    <p>Carregando devolucoes...</p>
+    <p>Carregando devoluções...</p>
     }
 
     @if (mensagemSucesso) {
@@ -151,9 +148,9 @@
             <thead>
                 <tr>
 
-                    <th>RESERVA ID</th>
+                    <th>ID DA RESERVA</th>
                     <th>DATA DA DEVOLUÇÃO</th>
-                    <th>USUARIO</th>
+                    <th>USUÁRIO RESPONSÁVEL</th>
                     <th>AÇÕES</th>
 
                 </tr>
@@ -180,7 +177,7 @@
                 }@empty {
                 @if (!carregando && !mensagemErro) {
                 <tr>
-                    <td colspan="4 ">Nenhuma devolução encontrada.</td>
+                    <td colspan="4">Nenhuma devolução encontrada.</td>
                 </tr>
                 }
 

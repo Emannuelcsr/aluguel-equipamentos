@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router} from '@angular/router';
 import { CategoriaService } from '../service/categoria.service';
 import {
   FormControl,
@@ -108,7 +108,7 @@ export class EditarCategoriasComponent implements OnInit {
     this.atualizando = true;
     this.mensagemErro = '';
     this.categoriaService.editarCategoria(this.id, dadosAtualizacao).subscribe({
-      next: (resposta) => {
+      next: () => {
         this.atualizando = false;
 
         this.router.navigate(['/categorias'], {
