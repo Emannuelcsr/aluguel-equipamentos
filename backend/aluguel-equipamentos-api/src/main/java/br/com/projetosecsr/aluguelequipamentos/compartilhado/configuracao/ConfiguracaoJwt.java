@@ -30,6 +30,12 @@ public class ConfiguracaoJwt {
 	SecretKey chaveJwt() {
 
 		byte[] segredoDecodificado = Base64.getDecoder().decode(segredo);
+		
+		if (segredoDecodificado.length < 32) {
+		    throw new IllegalStateException(
+		        "O segredo JWT deve possuir no mínimo 32 bytes."
+		    );
+		}
 
 		return new SecretKeySpec(segredoDecodificado, "HmacSHA256");
 	}

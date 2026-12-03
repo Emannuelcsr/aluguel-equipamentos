@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
 
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
 
     volumes:
       - aluguel_equipamentos_postgres_data:/var/lib/postgresql
@@ -40,7 +40,7 @@ services:
       ADMIN_INICIAL_SENHA: ${ADMIN_INICIAL_SENHA:-}
 
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
 
     depends_on:
       postgres:
