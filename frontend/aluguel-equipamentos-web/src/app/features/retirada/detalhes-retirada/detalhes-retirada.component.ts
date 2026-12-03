@@ -6,7 +6,7 @@ import { RetiradaService } from '../service/retirada.service';
 
 @Component({
   selector: 'app-detalhes-retirada',
-  imports: [RouterLink],
+  imports: [RouterLink,DatePipe],
   templateUrl: './detalhes-retirada.component.html',
   styleUrl: './detalhes-retirada.component.scss',
 })
