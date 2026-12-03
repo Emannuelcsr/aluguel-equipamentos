@@ -20,5 +20,44 @@ services:
       timeout: 5s
       retries: 5
 
+  backend:
+    image: aluguel-equipamentos-api:1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aluguel-equipamentos-backend
+
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SEGREDO: ${JWT_SEGREDO}
+      JWT_EXPIRACAO_MINUTOS: ${JWT_EXPIRACAO_MINUTOS:-30}
+      ADMIN_INICIAL_HABILITADO: ${ADMIN_INICIAL_HABILITADO:-false}
+      ADMIN_INICIAL_NOME: ${ADMIN_INICIAL_NOME:-}
+      ADMIN_INICIAL_EMAIL: ${ADMIN_INICIAL_EMAIL:-}
+      ADMIN_INICIAL_SENHA: ${ADMIN_INICIAL_SENHA:-}
+
+    ports:
+      - "8080:8080"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+        
+  frontend:
+    image: aluguel-equipamentos-web:1.0
+    build:
+      context: ../../frontend/aluguel-equipamentos-web
+      dockerfile: Dockerfile
+    container_name: aluguel-equipamentos-frontend
+
+    ports:
+     - "4200:80"
+
+    depends_on:
+     - backend
+
 volumes:
   aluguel_equipamentos_postgres_data:
