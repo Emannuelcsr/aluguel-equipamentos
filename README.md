@@ -314,3 +314,29 @@ O projeto foi estruturado para permitir a evolução gradual de suas funcionalid
 ### Registro de devolução
 
 ![Registro de devolução](docs/images/cadastro-devolucao.png)
+
+
+## Dados de demonstração
+
+O projeto disponibiliza um script SQL opcional para popular
+o banco de dados com registros fictícios.
+
+Arquivo: `docs/sql/dados-demonstracao.sql`
+
+O script inclui:
+
+- 10 clientes;
+- 6 categorias;
+- 12 equipamentos;
+- 36 unidades de equipamentos;
+- 6 reservas em diferentes situações;
+- 2 retiradas;
+- 1 devolução.
+
+Para utilizá-lo, o sistema deve ter sido inicializado,
+com as migrations aplicadas e um administrador ativo.
+
+Execute o script em um banco de demonstração sem registros
+operacionais.
+
+O script possui uma proteção contra a duplicação de dados.
